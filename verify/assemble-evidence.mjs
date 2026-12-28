@@ -69,12 +69,12 @@ copyOne('runs/stability-initial/stability.json', 'stability-initial.json');
 
 // controls: copy each full report and log, then rewrite summary to point at evidence copies
 for (const name of ['neg-no-mobile', 'neg-stale-write-wins', 'neg-no-idempotency', 'neg-no-offline-queue', 'pos-alt-correct']) {
-  copyOne('runs/controls3/' + name + '-report/report.json', 'controls/' + name + '-report.json');
-  copyOne('runs/controls3/' + name + '.log', 'controls/' + name + '.log');
+  copyOne('runs/controls-r2/' + name + '-report/report.json', 'controls/' + name + '-report.json');
+  copyOne('runs/controls-r2/' + name + '.log', 'controls/' + name + '.log');
 }
-copyOne('runs/controls3.log', 'controls/controls.log');
+copyOne('runs/controls-r2.log', 'controls/controls.log');
 copyOne('runs/package-check.json', 'package-check.json');
-copyOne('runs/controls3/controls-summary.json', 'controls-summary.json', function (text) {
+copyOne('runs/controls-r2/controls-summary.json', 'controls-summary.json', function (text) {
   const summary = JSON.parse(text);
   for (const c of summary.controls) {
     c.report = 'evidence/controls/' + c.name + '-report.json';

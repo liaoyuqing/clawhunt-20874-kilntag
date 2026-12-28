@@ -1,16 +1,16 @@
 {
   "schema": "kilntag-verifier-report/1",
   "label": "neg-no-idempotency",
-  "target": "<WORK>\\runs\\controls3\\neg-no-idempotency",
-  "runId": "b9472a82",
+  "target": "<WORK>-verify\\clean-default\\runs\\controls-r2\\neg-no-idempotency",
+  "runId": "cdfb9c36",
   "env": {
     "node": "v22.22.2",
     "platform": "win32",
     "arch": "x64",
     "label": "neg-no-idempotency",
-    "runId": "b9472a82",
-    "target": "<WORK>\\runs\\controls3\\neg-no-idempotency",
-    "startedAt": "2026-12-28T17:00:59.701Z"
+    "runId": "cdfb9c36",
+    "target": "<WORK>-verify\\clean-default\\runs\\controls-r2\\neg-no-idempotency",
+    "startedAt": "2026-12-28T20:42:04.040Z"
   },
   "fatal": null,
   "summary": {
@@ -30,7 +30,7 @@
         "pieces": 42,
         "glazes": 5
       },
-      "durationMs": 12
+      "durationMs": 16
     },
     {
       "id": "API-02",
@@ -40,7 +40,7 @@
         "health": true,
         "htmlBytes": 481
       },
-      "durationMs": 18
+      "durationMs": 17
     },
     {
       "id": "API-03",
@@ -51,7 +51,7 @@
         "slot": "F1-A2",
         "revision": 1
       },
-      "durationMs": 37
+      "durationMs": 42
     },
     {
       "id": "API-04",
@@ -65,7 +65,7 @@
           "BAD_REQUEST"
         ]
       },
-      "durationMs": 51
+      "durationMs": 50
     },
     {
       "id": "API-05",
@@ -78,7 +78,7 @@
         ],
         "occupant": "P01"
       },
-      "durationMs": 17
+      "durationMs": 19
     },
     {
       "id": "API-06",
@@ -88,14 +88,14 @@
         "piece": "P01",
         "blockedTarget": "F2-A2"
       },
-      "durationMs": 21
+      "durationMs": 12
     },
     {
       "id": "API-07",
       "title": "same Idempotency-Key retried three times concurrently writes once; reused key with another body returns 422",
       "status": "fail",
       "error": "idempotent retries must all return 200, got 409 {\"ok\":false,\"code\":\"STALE_REVISION\",\"message\":\"这个槽位刚刚被其他设备更新过，请查看最新占用后再决定。\",\"slot\":{\"firingId\":\"F1\",\"shelfId\":\"F1-A\",\"slotId\":\"F1-A3\",\"label\":\"A-3\",\"pieceId\":\"P",
-      "durationMs": 19
+      "durationMs": 16
     },
     {
       "id": "API-08",
@@ -127,7 +127,7 @@
           }
         ]
       },
-      "durationMs": 241
+      "durationMs": 169
     },
     {
       "id": "API-09",
@@ -146,17 +146,17 @@
           "OBSERVATION_CONFLICT"
         ]
       },
-      "durationMs": 62
+      "durationMs": 54
     },
     {
       "id": "API-10",
       "title": "state endpoint responds consistently under repeated polling (p95 under 2000 ms)",
       "status": "pass",
       "detail": {
-        "p95Ms": 6,
-        "maxMs": 6
+        "p95Ms": 7,
+        "maxMs": 8
       },
-      "durationMs": 76
+      "durationMs": 72
     },
     {
       "id": "UI-01",
@@ -181,7 +181,7 @@
           }
         ]
       },
-      "durationMs": 10737
+      "durationMs": 3584
     },
     {
       "id": "UI-02",
@@ -201,7 +201,7 @@
           48
         ]
       },
-      "durationMs": 1884
+      "durationMs": 1636
     },
     {
       "id": "UI-03",
@@ -212,7 +212,7 @@
         "slot": "F1-B2",
         "firing": "F1"
       },
-      "durationMs": 1271
+      "durationMs": 2387
     },
     {
       "id": "UI-04",
@@ -222,7 +222,7 @@
         "piece": "P13",
         "slot": "F2-A2"
       },
-      "durationMs": 1434
+      "durationMs": 1510
     },
     {
       "id": "UI-05",
@@ -235,7 +235,7 @@
         "dragged": "P14",
         "slot": "F3-A2"
       },
-      "durationMs": 1392
+      "durationMs": 1643
     },
     {
       "id": "UI-06",
@@ -243,29 +243,29 @@
       "status": "pass",
       "detail": {
         "notes": [
-          "offline-b9472a82-1",
-          "offline-b9472a82-2",
-          "offline-b9472a82-3"
+          "offline-cdfb9c36-1",
+          "offline-cdfb9c36-2",
+          "offline-cdfb9c36-3"
         ],
-        "deviceId": "dev-my7iyd4z-ljfitaj7",
+        "deviceId": "dev-my7qu7zv-i41h49yh",
         "clientSeq": [
           1,
           2,
           3
         ]
       },
-      "durationMs": 1685
+      "durationMs": 1982
     },
     {
       "id": "UI-07",
       "title": "pending observation survives a page reload while writes are unreachable, then syncs once",
       "status": "pass",
       "detail": {
-        "note": "reload-b9472a82-1",
+        "note": "reload-cdfb9c36-1",
         "clientSeq": 1,
-        "deviceId": "dev-my7iyeh6-bl5or9u4"
+        "deviceId": "dev-my7qu9hh-hn5m3pi2"
       },
-      "durationMs": 1815
+      "durationMs": 1865
     },
     {
       "id": "UI-08",
@@ -275,8 +275,8 @@
         "banner": "槽位 A-1 已被「月白釉茶杯 01」占用，请查看最新占用后再选。",
         "occupant": "P01"
       },
-      "durationMs": 1217
+      "durationMs": 1368
     }
   ],
-  "finishedAt": "2026-12-28T17:01:55.771Z"
+  "finishedAt": "2026-12-28T20:42:40.039Z"
 }

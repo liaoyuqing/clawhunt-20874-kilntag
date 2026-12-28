@@ -1,16 +1,16 @@
 {
   "schema": "kilntag-verifier-report/1",
   "label": "neg-no-offline-queue",
-  "target": "<WORK>\\runs\\controls3\\neg-no-offline-queue",
-  "runId": "8686f1b5",
+  "target": "<WORK>-verify\\clean-default\\runs\\controls-r2\\neg-no-offline-queue",
+  "runId": "3fc00477",
   "env": {
     "node": "v22.22.2",
     "platform": "win32",
     "arch": "x64",
     "label": "neg-no-offline-queue",
-    "runId": "8686f1b5",
-    "target": "<WORK>\\runs\\controls3\\neg-no-offline-queue",
-    "startedAt": "2026-12-28T17:01:59.332Z"
+    "runId": "3fc00477",
+    "target": "<WORK>-verify\\clean-default\\runs\\controls-r2\\neg-no-offline-queue",
+    "startedAt": "2026-12-28T20:42:42.901Z"
   },
   "fatal": null,
   "summary": {
@@ -30,7 +30,7 @@
         "pieces": 42,
         "glazes": 5
       },
-      "durationMs": 10
+      "durationMs": 14
     },
     {
       "id": "API-02",
@@ -40,7 +40,7 @@
         "health": true,
         "htmlBytes": 481
       },
-      "durationMs": 11
+      "durationMs": 14
     },
     {
       "id": "API-03",
@@ -51,7 +51,7 @@
         "slot": "F1-A2",
         "revision": 1
       },
-      "durationMs": 31
+      "durationMs": 40
     },
     {
       "id": "API-04",
@@ -65,7 +65,7 @@
           "BAD_REQUEST"
         ]
       },
-      "durationMs": 55
+      "durationMs": 50
     },
     {
       "id": "API-05",
@@ -78,7 +78,7 @@
         ],
         "occupant": "P01"
       },
-      "durationMs": 29
+      "durationMs": 21
     },
     {
       "id": "API-06",
@@ -88,7 +88,7 @@
         "piece": "P01",
         "blockedTarget": "F2-A2"
       },
-      "durationMs": 17
+      "durationMs": 18
     },
     {
       "id": "API-07",
@@ -99,7 +99,7 @@
         "replayed": 2,
         "reusedStatus": 422
       },
-      "durationMs": 46
+      "durationMs": 35
     },
     {
       "id": "API-08",
@@ -131,7 +131,7 @@
           }
         ]
       },
-      "durationMs": 222
+      "durationMs": 196
     },
     {
       "id": "API-09",
@@ -150,17 +150,17 @@
           "OBSERVATION_CONFLICT"
         ]
       },
-      "durationMs": 52
+      "durationMs": 55
     },
     {
       "id": "API-10",
       "title": "state endpoint responds consistently under repeated polling (p95 under 2000 ms)",
       "status": "pass",
       "detail": {
-        "p95Ms": 6,
-        "maxMs": 6
+        "p95Ms": 4,
+        "maxMs": 5
       },
-      "durationMs": 97
+      "durationMs": 65
     },
     {
       "id": "UI-01",
@@ -185,7 +185,7 @@
           }
         ]
       },
-      "durationMs": 3212
+      "durationMs": 4817
     },
     {
       "id": "UI-02",
@@ -205,7 +205,7 @@
           48
         ]
       },
-      "durationMs": 2085
+      "durationMs": 1823
     },
     {
       "id": "UI-03",
@@ -216,7 +216,7 @@
         "slot": "F1-B2",
         "firing": "F1"
       },
-      "durationMs": 1216
+      "durationMs": 1025
     },
     {
       "id": "UI-04",
@@ -226,7 +226,7 @@
         "piece": "P13",
         "slot": "F2-A2"
       },
-      "durationMs": 937
+      "durationMs": 1342
     },
     {
       "id": "UI-05",
@@ -239,21 +239,21 @@
         "dragged": "P14",
         "slot": "F3-A2"
       },
-      "durationMs": 1124
+      "durationMs": 1881
     },
     {
       "id": "UI-06",
       "title": "offline: 3 observations queue with pending=3, survive with order once each and pending returns to 0 after reconnect",
       "status": "fail",
       "error": "timed out waiting for pending-count=1",
-      "durationMs": 9075
+      "durationMs": 9639
     },
     {
       "id": "UI-07",
       "title": "pending observation survives a page reload while writes are unreachable, then syncs once",
       "status": "fail",
       "error": "timed out waiting for pending-count=1 before reload",
-      "durationMs": 8987
+      "durationMs": 8982
     },
     {
       "id": "UI-08",
@@ -263,8 +263,8 @@
         "banner": "槽位 A-1 已被「月白釉茶杯 01」占用，请查看最新占用后再选。",
         "occupant": "P01"
       },
-      "durationMs": 1283
+      "durationMs": 1043
     }
   ],
-  "finishedAt": "2026-12-28T17:02:40.434Z"
+  "finishedAt": "2026-12-28T20:43:29.879Z"
 }

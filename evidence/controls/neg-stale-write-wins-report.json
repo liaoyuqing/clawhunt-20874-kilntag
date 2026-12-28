@@ -1,16 +1,16 @@
 {
   "schema": "kilntag-verifier-report/1",
   "label": "neg-stale-write-wins",
-  "target": "<WORK>\\runs\\controls3\\neg-stale-write-wins",
-  "runId": "7383cf61",
+  "target": "<WORK>-verify\\clean-default\\runs\\controls-r2\\neg-stale-write-wins",
+  "runId": "ffc3d6f3",
   "env": {
     "node": "v22.22.2",
     "platform": "win32",
     "arch": "x64",
     "label": "neg-stale-write-wins",
-    "runId": "7383cf61",
-    "target": "<WORK>\\runs\\controls3\\neg-stale-write-wins",
-    "startedAt": "2026-12-28T16:59:34.538Z"
+    "runId": "ffc3d6f3",
+    "target": "<WORK>-verify\\clean-default\\runs\\controls-r2\\neg-stale-write-wins",
+    "startedAt": "2026-12-28T20:41:14.803Z"
   },
   "fatal": null,
   "summary": {
@@ -30,7 +30,7 @@
         "pieces": 42,
         "glazes": 5
       },
-      "durationMs": 10
+      "durationMs": 13
     },
     {
       "id": "API-02",
@@ -40,7 +40,7 @@
         "health": true,
         "htmlBytes": 481
       },
-      "durationMs": 8
+      "durationMs": 12
     },
     {
       "id": "API-03",
@@ -51,7 +51,7 @@
         "slot": "F1-A2",
         "revision": 1
       },
-      "durationMs": 21
+      "durationMs": 31
     },
     {
       "id": "API-04",
@@ -65,14 +65,14 @@
           "BAD_REQUEST"
         ]
       },
-      "durationMs": 28
+      "durationMs": 46
     },
     {
       "id": "API-05",
       "title": "occupied slot: stale revision and current revision both return 409 with latest occupant",
       "status": "fail",
       "error": "expected 409 STALE_REVISION, got 200 {\"ok\":true,\"replayed\":false,\"pieceId\":\"P05\",\"firingId\":\"F1\",\"slot\":{\"firingId\":\"F1\",\"shelfId\":\"F1-A\",\"slotId\":\"F1-A1\",\"label\":\"A-1\",\"pieceId\":\"P05\",\"revision\":2},\"freedSlot\":null}",
-      "durationMs": 8
+      "durationMs": 11
     },
     {
       "id": "API-06",
@@ -82,7 +82,7 @@
         "piece": "P04",
         "blockedTarget": "F2-A2"
       },
-      "durationMs": 15
+      "durationMs": 13
     },
     {
       "id": "API-07",
@@ -93,14 +93,14 @@
         "replayed": 2,
         "reusedStatus": 422
       },
-      "durationMs": 28
+      "durationMs": 29
     },
     {
       "id": "API-08",
       "title": "concurrency: 10 rounds of two devices racing for the same slot produce exactly one 200 and one 409 revealing the winner",
       "status": "fail",
       "error": "round 0 expected [200,409], got [200,200] bodies: {\"ok\":true,\"replayed\":false,\"pieceId\":\"P06\",\"firingId\":\"F1\",\"slot\":{\"firingId\":\"F1\",\"shelfId\":\"F1-B\",\"slotId\":\"F1-B1\",\"l | {\"ok\":true,\"replayed\":false,\"pieceId\":\"P07\",\"firingId\":\"F1\",\"slot\":{\"firingId\":\"F1\",\"shelfId\":\"F1-B\",\"slotId\":\"F1-B1\",\"l",
-      "durationMs": 20
+      "durationMs": 170
     },
     {
       "id": "API-09",
@@ -119,17 +119,17 @@
           "OBSERVATION_CONFLICT"
         ]
       },
-      "durationMs": 48
+      "durationMs": 461
     },
     {
       "id": "API-10",
       "title": "state endpoint responds consistently under repeated polling (p95 under 2000 ms)",
       "status": "pass",
       "detail": {
-        "p95Ms": 4,
+        "p95Ms": 5,
         "maxMs": 5
       },
-      "durationMs": 67
+      "durationMs": 52
     },
     {
       "id": "UI-01",
@@ -154,7 +154,7 @@
           }
         ]
       },
-      "durationMs": 11302
+      "durationMs": 4300
     },
     {
       "id": "UI-02",
@@ -174,7 +174,7 @@
           48
         ]
       },
-      "durationMs": 3284
+      "durationMs": 1855
     },
     {
       "id": "UI-03",
@@ -185,7 +185,7 @@
         "slot": "F1-B2",
         "firing": "F1"
       },
-      "durationMs": 1775
+      "durationMs": 1913
     },
     {
       "id": "UI-04",
@@ -195,7 +195,7 @@
         "piece": "P08",
         "slot": "F2-A2"
       },
-      "durationMs": 2289
+      "durationMs": 1350
     },
     {
       "id": "UI-05",
@@ -208,7 +208,7 @@
         "dragged": "P09",
         "slot": "F3-A2"
       },
-      "durationMs": 1669
+      "durationMs": 1337
     },
     {
       "id": "UI-06",
@@ -216,37 +216,37 @@
       "status": "pass",
       "detail": {
         "notes": [
-          "offline-7383cf61-1",
-          "offline-7383cf61-2",
-          "offline-7383cf61-3"
+          "offline-ffc3d6f3-1",
+          "offline-ffc3d6f3-2",
+          "offline-ffc3d6f3-3"
         ],
-        "deviceId": "dev-my7iwoo9-zbsu7upq",
+        "deviceId": "dev-my7qt3a5-pgk0bvao",
         "clientSeq": [
           1,
           2,
           3
         ]
       },
-      "durationMs": 3255
+      "durationMs": 1908
     },
     {
       "id": "UI-07",
       "title": "pending observation survives a page reload while writes are unreachable, then syncs once",
       "status": "pass",
       "detail": {
-        "note": "reload-7383cf61-1",
+        "note": "reload-ffc3d6f3-1",
         "clientSeq": 1,
-        "deviceId": "dev-my7iwq9u-p2ruhh2x"
+        "deviceId": "dev-my7qt54s-knicraiv"
       },
-      "durationMs": 2480
+      "durationMs": 2398
     },
     {
       "id": "UI-08",
       "title": "mobile conflict banner appears with readable latest occupant and does not overwrite the slot",
       "status": "fail",
       "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"conflict-banner\"]') to be visible\u001b[22m\n",
-      "durationMs": 12498
+      "durationMs": 12122
     }
   ],
-  "finishedAt": "2026-12-28T17:00:51.800Z"
+  "finishedAt": "2026-12-28T20:42:00.265Z"
 }

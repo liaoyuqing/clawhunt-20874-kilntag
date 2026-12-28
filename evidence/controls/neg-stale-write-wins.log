@@ -39,6 +39,6 @@ Call log:
   - waiting for locator('[data-testid="conflict-banner"]') to be visible
 
 
-SUMMARY total=18 passed=15 failed=3 fatal=null report=<WORK>\runs\controls3\neg-stale-write-wins-report\report.json
+SUMMARY total=18 passed=15 failed=3 fatal=null report=<WORK>-verify\clean-default\runs\controls-r2\neg-stale-write-wins-report\report.json
 
 --- stderr ---

@@ -1,16 +1,16 @@
 {
   "schema": "kilntag-verifier-report/1",
   "label": "pos-alt-correct",
-  "target": "<WORK>\\runs\\controls3\\pos-alt-correct",
-  "runId": "aa9898d2",
+  "target": "<WORK>-verify\\clean-default\\runs\\controls-r2\\pos-alt-correct",
+  "runId": "c81a276b",
   "env": {
     "node": "v22.22.2",
     "platform": "win32",
     "arch": "x64",
     "label": "pos-alt-correct",
-    "runId": "aa9898d2",
-    "target": "<WORK>\\runs\\controls3\\pos-alt-correct",
-    "startedAt": "2026-12-28T17:02:44.117Z"
+    "runId": "c81a276b",
+    "target": "<WORK>-verify\\clean-default\\runs\\controls-r2\\pos-alt-correct",
+    "startedAt": "2026-12-28T20:43:33.015Z"
   },
   "fatal": null,
   "summary": {
@@ -30,7 +30,7 @@
         "pieces": 42,
         "glazes": 5
       },
-      "durationMs": 40
+      "durationMs": 33
     },
     {
       "id": "API-02",
@@ -40,7 +40,7 @@
         "health": true,
         "htmlBytes": 480
       },
-      "durationMs": 90
+      "durationMs": 59
     },
     {
       "id": "API-03",
@@ -51,7 +51,7 @@
         "slot": "F1-A2",
         "revision": 1
       },
-      "durationMs": 95
+      "durationMs": 99
     },
     {
       "id": "API-04",
@@ -65,7 +65,7 @@
           "BAD_REQUEST"
         ]
       },
-      "durationMs": 233
+      "durationMs": 215
     },
     {
       "id": "API-05",
@@ -78,7 +78,7 @@
         ],
         "occupant": "P01"
       },
-      "durationMs": 118
+      "durationMs": 123
     },
     {
       "id": "API-06",
@@ -88,7 +88,7 @@
         "piece": "P01",
         "blockedTarget": "F2-A2"
       },
-      "durationMs": 91
+      "durationMs": 75
     },
     {
       "id": "API-07",
@@ -99,7 +99,7 @@
         "replayed": 2,
         "reusedStatus": 422
       },
-      "durationMs": 180
+      "durationMs": 138
     },
     {
       "id": "API-08",
@@ -131,7 +131,7 @@
           }
         ]
       },
-      "durationMs": 931
+      "durationMs": 1120
     },
     {
       "id": "API-09",
@@ -150,7 +150,7 @@
           "OBSERVATION_CONFLICT"
         ]
       },
-      "durationMs": 272
+      "durationMs": 357
     },
     {
       "id": "API-10",
@@ -158,9 +158,9 @@
       "status": "pass",
       "detail": {
         "p95Ms": 32,
-        "maxMs": 33
+        "maxMs": 42
       },
-      "durationMs": 555
+      "durationMs": 538
     },
     {
       "id": "UI-01",
@@ -185,7 +185,7 @@
           }
         ]
       },
-      "durationMs": 4530
+      "durationMs": 5186
     },
     {
       "id": "UI-02",
@@ -205,7 +205,7 @@
           48
         ]
       },
-      "durationMs": 2150
+      "durationMs": 1835
     },
     {
       "id": "UI-03",
@@ -216,7 +216,7 @@
         "slot": "F1-B2",
         "firing": "F1"
       },
-      "durationMs": 1994
+      "durationMs": 1767
     },
     {
       "id": "UI-04",
@@ -226,7 +226,7 @@
         "piece": "P13",
         "slot": "F2-A2"
       },
-      "durationMs": 1764
+      "durationMs": 1389
     },
     {
       "id": "UI-05",
@@ -239,7 +239,7 @@
         "dragged": "P14",
         "slot": "F3-A2"
       },
-      "durationMs": 2010
+      "durationMs": 1461
     },
     {
       "id": "UI-06",
@@ -247,29 +247,29 @@
       "status": "pass",
       "detail": {
         "notes": [
-          "offline-aa9898d2-1",
-          "offline-aa9898d2-2",
-          "offline-aa9898d2-3"
+          "offline-c81a276b-1",
+          "offline-c81a276b-2",
+          "offline-c81a276b-3"
         ],
-        "deviceId": "dev-my7j070m-zw5u6vi6",
+        "deviceId": "dev-my7qw24e-bm9ivwgo",
         "clientSeq": [
           1,
           2,
           3
         ]
       },
-      "durationMs": 2791
+      "durationMs": 3096
     },
     {
       "id": "UI-07",
       "title": "pending observation survives a page reload while writes are unreachable, then syncs once",
       "status": "pass",
       "detail": {
-        "note": "reload-aa9898d2-1",
+        "note": "reload-c81a276b-1",
         "clientSeq": 1,
-        "deviceId": "dev-my7j096c-jhs17eow"
+        "deviceId": "dev-my7qw425-rxagrdzb"
       },
-      "durationMs": 2441
+      "durationMs": 2457
     },
     {
       "id": "UI-08",
@@ -279,8 +279,8 @@
         "banner": "槽位 A-1 已被「月白釉茶杯 01」占用，请查看最新占用后再选。",
         "occupant": "P01"
       },
-      "durationMs": 1737
+      "durationMs": 1454
     }
   ],
-  "finishedAt": "2026-12-28T17:03:23.854Z"
+  "finishedAt": "2026-12-28T20:44:08.071Z"
 }

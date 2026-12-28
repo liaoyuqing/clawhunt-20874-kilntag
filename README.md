@@ -59,6 +59,7 @@ node verify/controls.mjs --out <controls-dir>          # 4 个负对照 + 1 个�
 | 确定性启动 | `node verify/stability.mjs --runs 3` 对两个工程各启动 3 次（独立 `DATA_FILE`）：3/3 健康、首页 200 且为含 `<html>`/`<script>` 的 HTML 外壳，规范化 `/api/state` 的 SHA-256 三次均为 `494c9224…23003` | `evidence/stability-reference.json`、`evidence/stability-initial.json` |
 | 反规避对照矩阵 | `node verify/controls.mjs` | **allExpectationsMet=true**：`neg-no-mobile` 11/18 exit 1（UI-01/02/03/04/06/07/08 失败）；`neg-stale-write-wins` 15/18 exit 1（API-05、API-08、UI-08 失败）；`neg-no-idempotency` 17/18 exit 1（API-07 失败）；`neg-no-offline-queue` 16/18 exit 1（UI-06、UI-07 失败）；`pos-alt-correct` **18/18 exit 0** | `evidence/controls-summary.json` 与 `evidence/controls/*` |
 | 题包完整性 | `node verify/package-check.mjs` | 28 项必备文件齐全、种子两份同哈希、锁文件直接依赖一致、`ok:true` | `evidence/package-check.json` |
+| 跨平台复现（第1轮打回修复） | 全新默认 Windows clone（`core.autocrlf=true`，`.gitattributes` 强制 LF）运行 `node verify/controls.mjs`；另把该 clone 的跟踪文本整体转成 CRLF 再运行一次 | 默认 clone：**exit 0、allExpectationsMet=true**（5 对照与上表逐项相同）；CRLF 副本：同样 exit 0、allExpectationsMet=true；默认 clone 与 `core.autocrlf=false` clone 的 `node verify/check-checksums.mjs` 均为 **checked=153 ok=153 missing=0 mismatch=0、exit 0** | `evidence/controls-summary.json`、`evidence/controls/controls.log`、`evidence/checksums.sha256` |
 
 正对照 `pos-alt-correct` 在参考解基础上改了 12ms 响应时延、槽位冲突中文文案、`/api/state` 附加字段、窑次与坯件的渲染顺序、配色与移动端槽位列数，并把 DOM 挂载点改成 `id="app"`、服务入口改名为 `server/entry-alt.mjs`（`package.json` 的 `start` 同步改），仍 18/18 通过——verifier 只走 `npm start` 与公开契约，不绑定服务端文件名、挂载点 id、函数名、错误文案全文或唯一布局。负对照的都是完整可启动的工程副本，不是把测试改红。
 

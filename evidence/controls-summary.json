@@ -1,6 +1,6 @@
 {
   "schema": "kilntag-controls-summary/1",
-  "generatedAt": "2026-12-28T17:03:25.197Z",
+  "generatedAt": "2026-12-28T20:44:10.893Z",
   "reference": "reference/kilntag",
   "verifier": "verify/run.mjs",
   "method": "Each control is a full copy of the reference app with a targeted transform; node_modules is a junction to the installed reference dependencies and the verifier builds each copy and runs all checks against a fresh data file.",

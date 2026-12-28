@@ -331,15 +331,8 @@ Call log:
     - <h3>上层棚板</h3> intercepts pointer events
   - retrying click action
     - waiting 500ms
-    - waiting for element to be visible, enabled and stable
-    - element is visible, enabled and stable
-    - scrolling into view if needed
-    - done scrolling
-    - <span class="piece-name">青灰釉盖碗 12</span> from <section aria-label="坯件" class="panel pieces-panel">…</section> subtree intercepts pointer events
-  - retrying click action
-    - waiting 500ms
 
 
-SUMMARY total=18 passed=11 failed=7 fatal=null report=<WORK>\runs\controls3\neg-no-mobile-report\report.json
+SUMMARY total=18 passed=11 failed=7 fatal=null report=<WORK>-verify\clean-default\runs\controls-r2\neg-no-mobile-report\report.json
 
 --- stderr ---

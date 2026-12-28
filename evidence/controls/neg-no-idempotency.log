@@ -36,6 +36,6 @@ PASS UI-07
 RUN  UI-08 mobile conflict banner appears with readable latest occupant and does not overwrite the slot
 PASS UI-08
 
-SUMMARY total=18 passed=17 failed=1 fatal=null report=<WORK>\runs\controls3\neg-no-idempotency-report\report.json
+SUMMARY total=18 passed=17 failed=1 fatal=null report=<WORK>-verify\clean-default\runs\controls-r2\neg-no-idempotency-report\report.json
 
 --- stderr ---
