@@ -7,8 +7,9 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(process.argv[2] || path.join(path.dirname(new URL(import.meta.url).pathname), '..'));
+const ROOT = path.resolve(process.argv[2] || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const MANIFEST = path.join(ROOT, 'evidence', 'checksums.sha256');
 const lines = fs.readFileSync(MANIFEST, 'utf8').replace(/\r\n/g, '\n').trim().split('\n').filter(Boolean);
 const missing = [];

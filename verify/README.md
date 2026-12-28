@@ -65,5 +65,6 @@ node verify/controls.mjs --out <controls-dir>
 - 仓库根 `.gitattributes` 为 `* text=auto eol=lf`（并对 `*.log` / `*.sha256` 显式 `eol=lf`）：文本入库与检出统一 LF，默认 Windows clone（`core.autocrlf=true`）与 `core.autocrlf=false` clone 得到的文本一致。
 - `controls.mjs` 的 `replaceOnce` / `cutBetween` 先把读入文本与锚点的 `\r\n` 归一为 `\n` 再匹配与替换，因此即使工作树仍是 CRLF（人为改写或旧 clone）也能生成对照。
 - `node verify/controls.mjs` 在**全新默认 Windows clone** 中可直接一次跑通：先 `npm ci --dir verify` 与 `npm ci --dir reference/kilntag`（`controls.mjs` 把参照依赖 junction 进对照副本），再运行；结果与 `evidence/controls-summary.json` 一致（见 `evidence/controls/controls.log`）。
-- `evidence/checksums.sha256` 由 `node verify/make-checksums.mjs <repoRoot>` 在 `git add -A` 之后生成：只列 git 索引中真实存在的文件（排除清单自身），按 LF 归一的 blob 内容计算 SHA-256。校验用 `node verify/check-checksums.mjs`（文本先归一 CRLF→LF、二进制原样哈希）；默认 clone 与 LF clone 都应输出 `missing=0 mismatch=0` 并退出 0。
+- `evidence/checksums.sha256` 由 `node verify/make-checksums.mjs` 在 `git add -A` 之后生成：只列 git 索引中真实存在的文件（排除清单自身），按 LF 归一的 blob 内容计算 SHA-256。校验用 `node verify/check-checksums.mjs`（文本先归一 CRLF→LF、二进制原样哈希）；默认 clone 与 LF clone 都应输出 `checked=153 ok=153 missing=0 mismatch=0` 并退出 0。
+- `make-checksums.mjs`、`check-checksums.mjs`、`assemble-evidence.mjs` 的仓库根都用 `fileURLToPath(import.meta.url)` 解析（与 `run.mjs` / `controls.mjs` / `package-check.mjs` 一致），不经过未解码的 URL pathname；因此三个脚本都可以**无参**从仓库根或任意工作目录运行，中文路径（如 `E:\…`）下也正常。`assemble-evidence.mjs` 的 `evidence/structure.txt` 只列 `git ls-files` 的入库文件（154 个，LF 归一字节数），不会收录 `runs/`、`clean/` 等本机目录。
 - `evidence/` 下 `.log` 文件被 `.gitignore` 的 `!evidence/**/*.log` 放行入库；本机 `runs/`、`verify/out/` 不入库。

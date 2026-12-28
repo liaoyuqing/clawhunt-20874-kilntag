@@ -35,7 +35,7 @@ npm ci && npm run build && npm test && npm start
 
 首次启动若目标 `DATA_FILE` 不存在，会从 `data/seed.json` 复制一份合成状态；`data/runtime.json` 已在 `.gitignore` 中排除。
 
-仓库根 `.gitattributes` 为 `* text=auto eol=lf`：文本入库与检出统一为 LF，默认 Windows clone（`core.autocrlf=true`）与 `core.autocrlf=false` clone 内容一致；`verify/controls.mjs` 的锚点读取时也先把 `\r\n` 归一为 `\n`，因此默认 Windows clone 可直接一键运行对照矩阵。`evidence/checksums.sha256` 只列 git 跟踪的入库文件（153 个，按 LF 归一后的 blob 计算），校验命令 `node verify/check-checksums.mjs` 在两种全新 clone 中都应输出 `missing=0 mismatch=0` 并退出 0。初始工程的 `npm test` 是 2 项旧基线（其中一项把旧缺陷写成断言，改造时替换）；参考解的 `npm test` 是 5 项公开契约冒烟，完整验收以 `verify/run.mjs` 为准。
+仓库根 `.gitattributes` 为 `* text=auto eol=lf`：文本入库与检出统一为 LF，默认 Windows clone（`core.autocrlf=true`）与 `core.autocrlf=false` clone 内容一致；`verify/controls.mjs` 的锚点读取时也先把 `\r\n` 归一为 `\n`，因此默认 Windows clone 可直接一键运行对照矩阵。`evidence/checksums.sha256` 只列 git 跟踪的入库文件（153 个，按 LF 归一后的 blob 计算），校验命令 `node verify/check-checksums.mjs`（无参即可，按脚本所在仓库根解析，支持中文路径与任意工作目录）在两种全新 clone 中都应输出 `checked=153 ok=153 missing=0 mismatch=0` 并退出 0。初始工程的 `npm test` 是 2 项旧基线（其中一项把旧缺陷写成断言，改造时替换）；参考解的 `npm test` 是 5 项公开契约冒烟，完整验收以 `verify/run.mjs` 为准。
 
 ## 独立黑盒验收
 

@@ -1,12 +1,11 @@
-# files: 426
-# total bytes: 3325771
+# files: 154 (git-tracked)
+# total bytes: 1157058 (LF-normalized)
 
       209  .gitattributes
       420  .gitignore
      3526  LICENSE.md
      5651  PROVENANCE.md
     10930  README.md
-     4020  REQUIREMENT.md
     12346  TASK.md
     22105  THIRD_PARTY.md
      1106  THIRD_PARTY/@babel__code-frame@7.29.20/LICENSE
@@ -60,8 +59,8 @@
      1107  THIRD_PARTY/node-releases@2.0.71/LICENSE
       787  THIRD_PARTY/picocolors@1.1.1/LICENSE
      1091  THIRD_PARTY/picomatch@4.0.7/LICENSE
-    11601  THIRD_PARTY/playwright-core@1.66.1/LICENSE
-    11601  THIRD_PARTY/playwright@1.66.1/LICENSE
+    11399  THIRD_PARTY/playwright-core@1.66.1/LICENSE
+    11399  THIRD_PARTY/playwright@1.66.1/LICENSE
      1095  THIRD_PARTY/postcss@8.5.35/LICENSE
      1088  THIRD_PARTY/react-dom@19.3.1/LICENSE
      1088  THIRD_PARTY/react-refresh@0.18.0/LICENSE
@@ -74,293 +73,23 @@
      1118  THIRD_PARTY/update-browserslist-db@1.4.1/LICENSE
    101176  THIRD_PARTY/vite@7.3.8/LICENSE
       765  THIRD_PARTY/yallist@3.1.1/LICENSE
-      277  clean-lf/.gitignore
-     3526  clean-lf/LICENSE.md
-     5651  clean-lf/PROVENANCE.md
-     9682  clean-lf/README.md
-    12346  clean-lf/TASK.md
-    22105  clean-lf/THIRD_PARTY.md
-     1106  clean-lf/THIRD_PARTY/@babel__code-frame@7.29.20/LICENSE
-     1106  clean-lf/THIRD_PARTY/@babel__compat-data@7.29.17/LICENSE
-     1106  clean-lf/THIRD_PARTY/@babel__core@7.29.21/LICENSE
-     1106  clean-lf/THIRD_PARTY/@babel__generator@7.29.21/LICENSE
-     1106  clean-lf/THIRD_PARTY/@babel__helper-compilation-targets@7.29.17/LICENSE
-     1106  clean-lf/THIRD_PARTY/@babel__helper-globals@7.29.17/LICENSE
-     1106  clean-lf/THIRD_PARTY/@babel__helper-module-imports@7.29.17/LICENSE
-     1106  clean-lf/THIRD_PARTY/@babel__helper-module-transforms@7.29.20/LICENSE
-     1106  clean-lf/THIRD_PARTY/@babel__helper-plugin-utils@7.29.17/LICENSE
-     1106  clean-lf/THIRD_PARTY/@babel__helper-string-parser@7.29.20/LICENSE
-     1106  clean-lf/THIRD_PARTY/@babel__helper-validator-identifier@7.29.20/LICENSE
-     1106  clean-lf/THIRD_PARTY/@babel__helper-validator-option@7.29.17/LICENSE
-     1189  clean-lf/THIRD_PARTY/@babel__helpers@7.29.20/LICENSE
-     1086  clean-lf/THIRD_PARTY/@babel__parser@7.29.21/LICENSE
-     1106  clean-lf/THIRD_PARTY/@babel__plugin-transform-react-jsx-self@7.29.7/LICENSE
-     1106  clean-lf/THIRD_PARTY/@babel__plugin-transform-react-jsx-source@7.29.7/LICENSE
-     1106  clean-lf/THIRD_PARTY/@babel__template@7.29.17/LICENSE
-     1106  clean-lf/THIRD_PARTY/@babel__traverse@7.29.20/LICENSE
-     1106  clean-lf/THIRD_PARTY/@babel__types@7.29.20/LICENSE
-     1080  clean-lf/THIRD_PARTY/@jridgewell__gen-mapping@0.3.13/LICENSE
-     1080  clean-lf/THIRD_PARTY/@jridgewell__remapping@2.3.5/LICENSE
-     1079  clean-lf/THIRD_PARTY/@jridgewell__resolve-uri@3.1.3/LICENSE
-     1080  clean-lf/THIRD_PARTY/@jridgewell__sourcemap-codec@1.6.0/LICENSE
-     1080  clean-lf/THIRD_PARTY/@jridgewell__trace-mapping@0.3.31/LICENSE
-     1302  clean-lf/THIRD_PARTY/@rolldown__pluginutils@1.0.0-rc.3/LICENSE
-    82517  clean-lf/THIRD_PARTY/@rollup__rollup-win32-x64-gnu@4.71.1/LICENSE
-    82517  clean-lf/THIRD_PARTY/@rollup__rollup-win32-x64-msvc@4.71.1/LICENSE
-     1141  clean-lf/THIRD_PARTY/@types__babel__core@7.20.5/LICENSE
-     1141  clean-lf/THIRD_PARTY/@types__babel__generator@7.27.1/LICENSE
-     1141  clean-lf/THIRD_PARTY/@types__babel__template@7.4.4/LICENSE
-     1141  clean-lf/THIRD_PARTY/@types__babel__traverse@7.28.0/LICENSE
-     1141  clean-lf/THIRD_PARTY/@types__estree@1.0.11/LICENSE
-     1103  clean-lf/THIRD_PARTY/@vitejs__plugin-react@5.2.0/LICENSE
-    11357  clean-lf/THIRD_PARTY/baseline-browser-mapping@2.11.46/LICENSE
-     1118  clean-lf/THIRD_PARTY/browserslist@4.30.0/LICENSE
-    18651  clean-lf/THIRD_PARTY/caniuse-lite@1.0.30001835/LICENSE
-     1078  clean-lf/THIRD_PARTY/convert-source-map@2.0.0/LICENSE
-     1139  clean-lf/THIRD_PARTY/debug@4.4.3/LICENSE
-      728  clean-lf/THIRD_PARTY/electron-to-chromium@1.5.515/LICENSE
-     1069  clean-lf/THIRD_PARTY/esbuild@0.28.2/LICENSE
-     1104  clean-lf/THIRD_PARTY/escalade@3.2.0/LICENSE
-     1053  clean-lf/THIRD_PARTY/fdir@6.5.0/LICENSE
-     1075  clean-lf/THIRD_PARTY/gensync@1.0.0-beta.2/LICENSE
-     1103  clean-lf/THIRD_PARTY/js-tokens@4.0.0/LICENSE
-     1145  clean-lf/THIRD_PARTY/json5@2.2.3/LICENSE
-      765  clean-lf/THIRD_PARTY/lru-cache@5.1.1/LICENSE
-     1079  clean-lf/THIRD_PARTY/ms@2.1.3/LICENSE
-     1095  clean-lf/THIRD_PARTY/nanoid@3.3.20/LICENSE
-     1107  clean-lf/THIRD_PARTY/node-releases@2.0.71/LICENSE
-      787  clean-lf/THIRD_PARTY/picocolors@1.1.1/LICENSE
-     1091  clean-lf/THIRD_PARTY/picomatch@4.0.7/LICENSE
-    11399  clean-lf/THIRD_PARTY/playwright-core@1.66.1/LICENSE
-    11399  clean-lf/THIRD_PARTY/playwright@1.66.1/LICENSE
-     1095  clean-lf/THIRD_PARTY/postcss@8.5.35/LICENSE
-     1088  clean-lf/THIRD_PARTY/react-dom@19.3.1/LICENSE
-     1088  clean-lf/THIRD_PARTY/react-refresh@0.18.0/LICENSE
-     1088  clean-lf/THIRD_PARTY/react@19.3.1/LICENSE
-    82517  clean-lf/THIRD_PARTY/rollup@4.71.1/LICENSE
-     1088  clean-lf/THIRD_PARTY/scheduler@0.28.0/LICENSE
-      765  clean-lf/THIRD_PARTY/semver@6.3.2/LICENSE
-     1526  clean-lf/THIRD_PARTY/source-map-js@1.3.0/LICENSE
-     1076  clean-lf/THIRD_PARTY/tinyglobby@0.2.17/LICENSE
-     1118  clean-lf/THIRD_PARTY/update-browserslist-db@1.4.1/LICENSE
-   101176  clean-lf/THIRD_PARTY/vite@7.3.8/LICENSE
-      765  clean-lf/THIRD_PARTY/yallist@3.1.1/LICENSE
-     4893  clean-lf/evidence/README.md
-    15587  clean-lf/evidence/checksums.sha256
-      562  clean-lf/evidence/cold/cache-entries.json
-     1966  clean-lf/evidence/cold/initial/stability.json
-    16225  clean-lf/evidence/cold/initial/verify-summary.txt
-     1332  clean-lf/evidence/cold/reference/stability.json
-     1859  clean-lf/evidence/cold/reference/verify-summary.txt
-     4056  clean-lf/evidence/controls-summary.json
-     7319  clean-lf/evidence/controls/neg-no-idempotency-report.json
-    28183  clean-lf/evidence/controls/neg-no-mobile-report.json
-     6837  clean-lf/evidence/controls/neg-no-offline-queue-report.json
-     7003  clean-lf/evidence/controls/neg-stale-write-wins-report.json
-     7100  clean-lf/evidence/controls/pos-alt-correct-report.json
-    24306  clean-lf/evidence/initial-report.json
-     1855  clean-lf/evidence/logs/reference-summary.txt
-     1576  clean-lf/evidence/package-check.json
-     7068  clean-lf/evidence/reference-report.json
-     1961  clean-lf/evidence/stability-initial.json
-     1967  clean-lf/evidence/stability-reference.json
-     7356  clean-lf/evidence/structure.txt
-    44889  clean-lf/evidence/third-party-inventory.json
-     1359  clean-lf/reference/kilntag/README.md
-    10570  clean-lf/reference/kilntag/data/seed.json
-      441  clean-lf/reference/kilntag/index.html
-    60624  clean-lf/reference/kilntag/package-lock.json
-      515  clean-lf/reference/kilntag/package.json
-     3466  clean-lf/reference/kilntag/scripts/generate-seed.mjs
-     7313  clean-lf/reference/kilntag/server/index.mjs
-    11005  clean-lf/reference/kilntag/server/store.mjs
-    16232  clean-lf/reference/kilntag/src/App.jsx
-     1137  clean-lf/reference/kilntag/src/api.js
-      188  clean-lf/reference/kilntag/src/main.jsx
-     7127  clean-lf/reference/kilntag/src/offlineQueue.js
-     6433  clean-lf/reference/kilntag/src/styles.css
-     7758  clean-lf/reference/kilntag/tests/api.test.mjs
-      263  clean-lf/reference/kilntag/vite.config.js
-     8791  clean-lf/verify/README.md
-     7057  clean-lf/verify/REVIEW-AC3.md
-     4481  clean-lf/verify/RUBRIC.md
-    12181  clean-lf/verify/ac-matrix.md
-     6567  clean-lf/verify/assemble-evidence.mjs
-     6010  clean-lf/verify/build-third-party.mjs
-    11586  clean-lf/verify/controls.mjs
-      428  clean-lf/verify/copy-clean.mjs
-     1103  clean-lf/verify/make-checksums.mjs
-     4221  clean-lf/verify/package-check.mjs
-     1205  clean-lf/verify/package-lock.json
-      309  clean-lf/verify/package.json
-    49495  clean-lf/verify/run.mjs
-     6018  clean-lf/verify/stability.mjs
-     1742  clean-lf/workspace/kilntag/README.md
-    10570  clean-lf/workspace/kilntag/data/seed.json
-      456  clean-lf/workspace/kilntag/index.html
-    60624  clean-lf/workspace/kilntag/package-lock.json
-      518  clean-lf/workspace/kilntag/package.json
-     3466  clean-lf/workspace/kilntag/scripts/generate-seed.mjs
-     6404  clean-lf/workspace/kilntag/server/index.mjs
-     5157  clean-lf/workspace/kilntag/server/store.mjs
-    10013  clean-lf/workspace/kilntag/src/App.jsx
-     1042  clean-lf/workspace/kilntag/src/api.js
-      188  clean-lf/workspace/kilntag/src/main.jsx
-     3458  clean-lf/workspace/kilntag/src/styles.css
-     2369  clean-lf/workspace/kilntag/tests/legacy.test.mjs
-      263  clean-lf/workspace/kilntag/vite.config.js
-      294  clean/.gitignore
-     3566  clean/LICENSE.md
-     5693  clean/PROVENANCE.md
-     9751  clean/README.md
-    12475  clean/TASK.md
-    22235  clean/THIRD_PARTY.md
-     1128  clean/THIRD_PARTY/@babel__code-frame@7.29.20/LICENSE
-     1128  clean/THIRD_PARTY/@babel__compat-data@7.29.17/LICENSE
-     1128  clean/THIRD_PARTY/@babel__core@7.29.21/LICENSE
-     1128  clean/THIRD_PARTY/@babel__generator@7.29.21/LICENSE
-     1128  clean/THIRD_PARTY/@babel__helper-compilation-targets@7.29.17/LICENSE
-     1128  clean/THIRD_PARTY/@babel__helper-globals@7.29.17/LICENSE
-     1128  clean/THIRD_PARTY/@babel__helper-module-imports@7.29.17/LICENSE
-     1128  clean/THIRD_PARTY/@babel__helper-module-transforms@7.29.20/LICENSE
-     1128  clean/THIRD_PARTY/@babel__helper-plugin-utils@7.29.17/LICENSE
-     1128  clean/THIRD_PARTY/@babel__helper-string-parser@7.29.20/LICENSE
-     1128  clean/THIRD_PARTY/@babel__helper-validator-identifier@7.29.20/LICENSE
-     1128  clean/THIRD_PARTY/@babel__helper-validator-option@7.29.17/LICENSE
-     1212  clean/THIRD_PARTY/@babel__helpers@7.29.20/LICENSE
-     1105  clean/THIRD_PARTY/@babel__parser@7.29.21/LICENSE
-     1128  clean/THIRD_PARTY/@babel__plugin-transform-react-jsx-self@7.29.7/LICENSE
-     1128  clean/THIRD_PARTY/@babel__plugin-transform-react-jsx-source@7.29.7/LICENSE
-     1128  clean/THIRD_PARTY/@babel__template@7.29.17/LICENSE
-     1128  clean/THIRD_PARTY/@babel__traverse@7.29.20/LICENSE
-     1128  clean/THIRD_PARTY/@babel__types@7.29.20/LICENSE
-     1099  clean/THIRD_PARTY/@jridgewell__gen-mapping@0.3.13/LICENSE
-     1099  clean/THIRD_PARTY/@jridgewell__remapping@2.3.5/LICENSE
-     1097  clean/THIRD_PARTY/@jridgewell__resolve-uri@3.1.3/LICENSE
-     1099  clean/THIRD_PARTY/@jridgewell__sourcemap-codec@1.6.0/LICENSE
-     1099  clean/THIRD_PARTY/@jridgewell__trace-mapping@0.3.31/LICENSE
-     1327  clean/THIRD_PARTY/@rolldown__pluginutils@1.0.0-rc.3/LICENSE
-    85017  clean/THIRD_PARTY/@rollup__rollup-win32-x64-gnu@4.71.1/LICENSE
-    85017  clean/THIRD_PARTY/@rollup__rollup-win32-x64-msvc@4.71.1/LICENSE
-     1162  clean/THIRD_PARTY/@types__babel__core@7.20.5/LICENSE
-     1162  clean/THIRD_PARTY/@types__babel__generator@7.27.1/LICENSE
-     1162  clean/THIRD_PARTY/@types__babel__template@7.4.4/LICENSE
-     1162  clean/THIRD_PARTY/@types__babel__traverse@7.28.0/LICENSE
-     1162  clean/THIRD_PARTY/@types__estree@1.0.11/LICENSE
-     1124  clean/THIRD_PARTY/@vitejs__plugin-react@5.2.0/LICENSE
-    11558  clean/THIRD_PARTY/baseline-browser-mapping@2.11.46/LICENSE
-     1138  clean/THIRD_PARTY/browserslist@4.30.0/LICENSE
-    19046  clean/THIRD_PARTY/caniuse-lite@1.0.30001835/LICENSE
-     1101  clean/THIRD_PARTY/convert-source-map@2.0.0/LICENSE
-     1159  clean/THIRD_PARTY/debug@4.4.3/LICENSE
-      733  clean/THIRD_PARTY/electron-to-chromium@1.5.515/LICENSE
-     1090  clean/THIRD_PARTY/esbuild@0.28.2/LICENSE
-     1113  clean/THIRD_PARTY/escalade@3.2.0/LICENSE
-     1060  clean/THIRD_PARTY/fdir@6.5.0/LICENSE
-     1082  clean/THIRD_PARTY/gensync@1.0.0-beta.2/LICENSE
-     1124  clean/THIRD_PARTY/js-tokens@4.0.0/LICENSE
-     1168  clean/THIRD_PARTY/json5@2.2.3/LICENSE
-      780  clean/THIRD_PARTY/lru-cache@5.1.1/LICENSE
-     1100  clean/THIRD_PARTY/ms@2.1.3/LICENSE
-     1115  clean/THIRD_PARTY/nanoid@3.3.20/LICENSE
-     1128  clean/THIRD_PARTY/node-releases@2.0.71/LICENSE
-      802  clean/THIRD_PARTY/picocolors@1.1.1/LICENSE
-     1112  clean/THIRD_PARTY/picomatch@4.0.7/LICENSE
-    11601  clean/THIRD_PARTY/playwright-core@1.66.1/LICENSE
-    11601  clean/THIRD_PARTY/playwright@1.66.1/LICENSE
-     1115  clean/THIRD_PARTY/postcss@8.5.35/LICENSE
-     1109  clean/THIRD_PARTY/react-dom@19.3.1/LICENSE
-     1109  clean/THIRD_PARTY/react-refresh@0.18.0/LICENSE
-     1109  clean/THIRD_PARTY/react@19.3.1/LICENSE
-    85017  clean/THIRD_PARTY/rollup@4.71.1/LICENSE
-     1109  clean/THIRD_PARTY/scheduler@0.28.0/LICENSE
-      780  clean/THIRD_PARTY/semver@6.3.2/LICENSE
-     1554  clean/THIRD_PARTY/source-map-js@1.3.0/LICENSE
-     1097  clean/THIRD_PARTY/tinyglobby@0.2.17/LICENSE
-     1138  clean/THIRD_PARTY/update-browserslist-db@1.4.1/LICENSE
-   103296  clean/THIRD_PARTY/vite@7.3.8/LICENSE
-      780  clean/THIRD_PARTY/yallist@3.1.1/LICENSE
-     4932  clean/evidence/README.md
-    15738  clean/evidence/checksums.sha256
-      585  clean/evidence/cold/cache-entries.json
-     2012  clean/evidence/cold/initial/stability.json
-    16512  clean/evidence/cold/initial/verify-summary.txt
-     1378  clean/evidence/cold/reference/stability.json
-     1879  clean/evidence/cold/reference/verify-summary.txt
-     4187  clean/evidence/controls-summary.json
-     7601  clean/evidence/controls/neg-no-idempotency-report.json
-    28412  clean/evidence/controls/neg-no-mobile-report.json
-     7107  clean/evidence/controls/neg-no-offline-queue-report.json
-     7255  clean/evidence/controls/neg-stale-write-wins-report.json
-     7386  clean/evidence/controls/pos-alt-correct-report.json
-    24474  clean/evidence/initial-report.json
-     1875  clean/evidence/logs/reference-summary.txt
-     1576  clean/evidence/package-check.json
-     7354  clean/evidence/reference-report.json
-     2007  clean/evidence/stability-initial.json
-     2013  clean/evidence/stability-reference.json
-     7511  clean/evidence/structure.txt
-    46065  clean/evidence/third-party-inventory.json
-     1385  clean/reference/kilntag/README.md
-    11066  clean/reference/kilntag/data/seed.json
-      454  clean/reference/kilntag/index.html
-    62460  clean/reference/kilntag/package-lock.json
-      537  clean/reference/kilntag/package.json
-     3539  clean/reference/kilntag/scripts/generate-seed.mjs
-     7490  clean/reference/kilntag/server/index.mjs
-    11235  clean/reference/kilntag/server/store.mjs
-    16607  clean/reference/kilntag/src/App.jsx
-     1165  clean/reference/kilntag/src/api.js
-      194  clean/reference/kilntag/src/main.jsx
-     7333  clean/reference/kilntag/src/offlineQueue.js
-     6674  clean/reference/kilntag/src/styles.css
-     7917  clean/reference/kilntag/tests/api.test.mjs
-      274  clean/reference/kilntag/vite.config.js
-     8852  clean/verify/README.md
-     7101  clean/verify/REVIEW-AC3.md
-     4534  clean/verify/RUBRIC.md
-    12232  clean/verify/ac-matrix.md
-     6679  clean/verify/assemble-evidence.mjs
-     6100  clean/verify/build-third-party.mjs
-    11780  clean/verify/controls.mjs
-      435  clean/verify/copy-clean.mjs
-     1126  clean/verify/make-checksums.mjs
-     4291  clean/verify/package-check.mjs
-     1249  clean/verify/package-lock.json
-      318  clean/verify/package.json
-    50265  clean/verify/run.mjs
-     6133  clean/verify/stability.mjs
-     1771  clean/workspace/kilntag/README.md
-    11066  clean/workspace/kilntag/data/seed.json
-      469  clean/workspace/kilntag/index.html
-    62460  clean/workspace/kilntag/package-lock.json
-      540  clean/workspace/kilntag/package.json
-     3539  clean/workspace/kilntag/scripts/generate-seed.mjs
-     6529  clean/workspace/kilntag/server/index.mjs
-     5267  clean/workspace/kilntag/server/store.mjs
-    10243  clean/workspace/kilntag/src/App.jsx
-     1066  clean/workspace/kilntag/src/api.js
-      194  clean/workspace/kilntag/src/main.jsx
-     3543  clean/workspace/kilntag/src/styles.css
-     2416  clean/workspace/kilntag/tests/legacy.test.mjs
-      274  clean/workspace/kilntag/vite.config.js
      5911  evidence/README.md
     15761  evidence/checksums.sha256
       562  evidence/cold/cache-entries.json
-      915  evidence/cold/initial/build.log
-      760  evidence/cold/initial/install.log
+      894  evidence/cold/initial/build.log
+      745  evidence/cold/initial/install.log
      1966  evidence/cold/initial/stability.json
-     1165  evidence/cold/initial/test.log
+     1131  evidence/cold/initial/test.log
     16225  evidence/cold/initial/verify-summary.txt
-    16714  evidence/cold/initial/verify.log
-      915  evidence/cold/reference/build.log
-      760  evidence/cold/reference/install.log
+    16409  evidence/cold/initial/verify.log
+      894  evidence/cold/reference/build.log
+      745  evidence/cold/reference/install.log
      1332  evidence/cold/reference/stability.json
-     1763  evidence/cold/reference/test.log
+     1711  evidence/cold/reference/test.log
      1859  evidence/cold/reference/verify-summary.txt
-     2079  evidence/cold/reference/verify.log
+     2041  evidence/cold/reference/verify.log
      4056  evidence/controls-summary.json
-      996  evidence/controls/controls.log
+      979  evidence/controls/controls.log
      7366  evidence/controls/neg-no-idempotency-report.json
      2381  evidence/controls/neg-no-idempotency.log
     27708  evidence/controls/neg-no-mobile-report.json
@@ -375,14 +104,13 @@
       597  evidence/logs/reference-build.log
       253  evidence/logs/reference-install.log
      1855  evidence/logs/reference-summary.txt
-     2119  evidence/logs/reference-verify.log
+     2079  evidence/logs/reference-verify.log
       755  evidence/package-check.json
      7068  evidence/reference-report.json
      1961  evidence/stability-initial.json
      1967  evidence/stability-reference.json
-    22549  evidence/structure.txt
+    31318  evidence/structure.txt
     44889  evidence/third-party-inventory.json
-     5806  problem.json
      1359  reference/kilntag/README.md
     10570  reference/kilntag/data/seed.json
       441  reference/kilntag/index.html
@@ -404,10 +132,10 @@
     12181  verify/ac-matrix.md
      6575  verify/assemble-evidence.mjs
      6010  verify/build-third-party.mjs
-     1965  verify/check-checksums.mjs
+     2004  verify/check-checksums.mjs
     12029  verify/controls.mjs
       428  verify/copy-clean.mjs
-     1798  verify/make-checksums.mjs
+     1837  verify/make-checksums.mjs
      4221  verify/package-check.mjs
      1205  verify/package-lock.json
       309  verify/package.json

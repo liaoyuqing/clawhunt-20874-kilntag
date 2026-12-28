@@ -19,6 +19,5 @@ coverage/
 /DELIVERY-*.md
 /problem.json
 /REQUIREMENT.md
-/clean/
-/clean-lf/
+/clean*/
 /20874-r2/

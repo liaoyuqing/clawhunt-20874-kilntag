@@ -2,10 +2,12 @@
 // Copy real run outputs from runs/ into evidence/, sanitizing only local machine
 // paths and terminal color codes. Counts, exit codes, timings and assertions
 // are left untouched. Usage: node verify/assemble-evidence.mjs <repoRoot>
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(process.argv[2] || path.join(path.dirname(new URL(import.meta.url).pathname), '..'));
+const ROOT = path.resolve(process.argv[2] || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const EVID = path.join(ROOT, 'evidence');
 fs.mkdirSync(EVID, { recursive: true });
 
@@ -92,21 +94,17 @@ for (const kind of ['initial', 'reference']) {
 }
 fs.writeFileSync(path.join(EVID, 'cold', 'cache-entries.json'), JSON.stringify({ note: 'Each cold run started with an empty cache directory created by the delivery process; npm ci populated it from the registry.', caches: cacheInfo }, null, 2) + '\n');
 
-// repository file listing (excluding build output, dependencies, private bookkeeping)
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', 'runs', 'out', '__pycache__', '.cache']);
-const SKIP_FILES = new Set(['REVIEW.md', 'session-id.txt', 'BLOCKER.md']);
-const files = [];
-(function walk(rel) {
-  const abs = path.join(ROOT, rel);
-  for (const ent of fs.readdirSync(abs, { withFileTypes: true })) {
-    if (SKIP_FILES.has(ent.name) || /^REVIEW-ROUND-/.test(ent.name) || /^DELIVERY-/.test(ent.name)) continue;
-    const rel2 = rel ? rel + '/' + ent.name : ent.name;
-    if (ent.isDirectory()) { if (!SKIP_DIRS.has(ent.name)) walk(rel2); }
-    else if (ent.isFile()) files.push({ path: rel2, bytes: fs.statSync(path.join(ROOT, rel2)).size });
-  }
-})('');
-files.sort(function (a, b) { return a.path < b.path ? -1 : a.path > b.path ? 1 : 0; });
-const lines = ['# files: ' + files.length, '# total bytes: ' + files.reduce(function (n, f) { return n + f.bytes; }, 0), ''];
+// Repository file listing = exactly the files tracked in git (the ones that are
+// in the public repository). Local bookkeeping, runs/, clean clones of this repo
+// and node_modules are never listed. Byte counts use LF-normalized text so the
+// listing is identical in default Windows and LF checkouts.
+const trackedRaw = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }).toString('utf8');
+const files = trackedRaw.split('\0').filter(Boolean).sort().map(function (rel) {
+  let buf = fs.readFileSync(path.join(ROOT, rel));
+  if (buf.indexOf(0) === -1) buf = Buffer.from(buf.toString('utf8').replace(/\r\n/g, '\n'), 'utf8');
+  return { path: rel, bytes: buf.length };
+});
+const lines = ['# files: ' + files.length + ' (git-tracked)', '# total bytes: ' + files.reduce(function (n, f) { return n + f.bytes; }, 0) + ' (LF-normalized)', ''];
 for (const f of files) lines.push(String(f.bytes).padStart(9) + '  ' + f.path);
 fs.writeFileSync(path.join(EVID, 'structure.txt'), lines.join('\n') + '\n');
-process.stdout.write('structure files=' + files.length + ' bytes=' + files.reduce(function (n, f) { return n + f.bytes; }, 0) + '\n');
+process.stdout.write('structure files=' + files.length + ' bytes=' + files.reduce(function (n, f) { return n + f.bytes; }, 0) + ' (git-tracked)\n');
