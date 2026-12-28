@@ -1,0 +1,252 @@
+{
+  "schema": "kilntag-verifier-report/1",
+  "label": "neg-stale-write-wins",
+  "target": "<WORK>\\runs\\controls3\\neg-stale-write-wins",
+  "runId": "7383cf61",
+  "env": {
+    "node": "v22.22.2",
+    "platform": "win32",
+    "arch": "x64",
+    "label": "neg-stale-write-wins",
+    "runId": "7383cf61",
+    "target": "<WORK>\\runs\\controls3\\neg-stale-write-wins",
+    "startedAt": "2026-12-28T16:59:34.538Z"
+  },
+  "fatal": null,
+  "summary": {
+    "total": 18,
+    "passed": 15,
+    "failed": 3,
+    "exitCode": 1
+  },
+  "checks": [
+    {
+      "id": "API-01",
+      "title": "GET /api/state exposes 3 firings, 18 slots, 42 pieces, 5 glazes with revision fields",
+      "status": "pass",
+      "detail": {
+        "firings": 3,
+        "slots": 18,
+        "pieces": 42,
+        "glazes": 5
+      },
+      "durationMs": 10
+    },
+    {
+      "id": "API-02",
+      "title": "health endpoint and built static app are served by the same origin",
+      "status": "pass",
+      "detail": {
+        "health": true,
+        "htmlBytes": 481
+      },
+      "durationMs": 8
+    },
+    {
+      "id": "API-03",
+      "title": "placement happy path writes the slot and bumps its revision",
+      "status": "pass",
+      "detail": {
+        "piece": "P04",
+        "slot": "F1-A2",
+        "revision": 1
+      },
+      "durationMs": 21
+    },
+    {
+      "id": "API-04",
+      "title": "validation: missing key, unknown piece/slot and bad revision are rejected without writes",
+      "status": "pass",
+      "detail": {
+        "codes": [
+          "IDEMPOTENCY_KEY_REQUIRED",
+          "PIECE_NOT_FOUND",
+          "SLOT_NOT_FOUND",
+          "BAD_REQUEST"
+        ]
+      },
+      "durationMs": 28
+    },
+    {
+      "id": "API-05",
+      "title": "occupied slot: stale revision and current revision both return 409 with latest occupant",
+      "status": "fail",
+      "error": "expected 409 STALE_REVISION, got 200 {\"ok\":true,\"replayed\":false,\"pieceId\":\"P05\",\"firingId\":\"F1\",\"slot\":{\"firingId\":\"F1\",\"shelfId\":\"F1-A\",\"slotId\":\"F1-A1\",\"label\":\"A-1\",\"pieceId\":\"P05\",\"revision\":2},\"freedSlot\":null}",
+      "durationMs": 8
+    },
+    {
+      "id": "API-06",
+      "title": "a piece already booked in one firing cannot be booked into another firing",
+      "status": "pass",
+      "detail": {
+        "piece": "P04",
+        "blockedTarget": "F2-A2"
+      },
+      "durationMs": 15
+    },
+    {
+      "id": "API-07",
+      "title": "same Idempotency-Key retried three times concurrently writes once; reused key with another body returns 422",
+      "status": "pass",
+      "detail": {
+        "fresh": 1,
+        "replayed": 2,
+        "reusedStatus": 422
+      },
+      "durationMs": 28
+    },
+    {
+      "id": "API-08",
+      "title": "concurrency: 10 rounds of two devices racing for the same slot produce exactly one 200 and one 409 revealing the winner",
+      "status": "fail",
+      "error": "round 0 expected [200,409], got [200,200] bodies: {\"ok\":true,\"replayed\":false,\"pieceId\":\"P06\",\"firingId\":\"F1\",\"slot\":{\"firingId\":\"F1\",\"shelfId\":\"F1-B\",\"slotId\":\"F1-B1\",\"l | {\"ok\":true,\"replayed\":false,\"pieceId\":\"P07\",\"firingId\":\"F1\",\"slot\":{\"firingId\":\"F1\",\"shelfId\":\"F1-B\",\"slotId\":\"F1-B1\",\"l",
+      "durationMs": 20
+    },
+    {
+      "id": "API-09",
+      "title": "observations: ordered per device, gap rejected, replay deduped, payload conflict rejected",
+      "status": "pass",
+      "detail": {
+        "devA": [
+          1,
+          2
+        ],
+        "devB": [
+          1
+        ],
+        "codes": [
+          "SEQ_GAP",
+          "OBSERVATION_CONFLICT"
+        ]
+      },
+      "durationMs": 48
+    },
+    {
+      "id": "API-10",
+      "title": "state endpoint responds consistently under repeated polling (p95 under 2000 ms)",
+      "status": "pass",
+      "detail": {
+        "p95Ms": 4,
+        "maxMs": 5
+      },
+      "durationMs": 67
+    },
+    {
+      "id": "UI-01",
+      "title": "no horizontal overflow at 360x800, 768x1024 and 1440x900",
+      "status": "pass",
+      "detail": {
+        "viewports": [
+          {
+            "viewport": "360x800",
+            "docScrollWidth": 360,
+            "innerWidth": 360
+          },
+          {
+            "viewport": "768x1024",
+            "docScrollWidth": 768,
+            "innerWidth": 768
+          },
+          {
+            "viewport": "1440x900",
+            "docScrollWidth": 1440,
+            "innerWidth": 1440
+          }
+        ]
+      },
+      "durationMs": 11302
+    },
+    {
+      "id": "UI-02",
+      "title": "mobile 360x800: piece, slot and confirm controls are at least 44x44 and not covered",
+      "status": "pass",
+      "detail": {
+        "piece": [
+          98,
+          88
+        ],
+        "slot": [
+          98,
+          73
+        ],
+        "confirm": [
+          310,
+          48
+        ]
+      },
+      "durationMs": 3284
+    },
+    {
+      "id": "UI-03",
+      "title": "mobile tap flow places a piece and persists it (no drag required)",
+      "status": "pass",
+      "detail": {
+        "piece": "P06",
+        "slot": "F1-B2",
+        "firing": "F1"
+      },
+      "durationMs": 1775
+    },
+    {
+      "id": "UI-04",
+      "title": "tablet 768x1024 touch flow places another piece in another firing",
+      "status": "pass",
+      "detail": {
+        "piece": "P08",
+        "slot": "F2-A2"
+      },
+      "durationMs": 2289
+    },
+    {
+      "id": "UI-05",
+      "title": "desktop 1440x900 regression: 42 pieces, glaze filter and drag-and-drop placement still work",
+      "status": "pass",
+      "detail": {
+        "total": 42,
+        "glaze": "乌金釉",
+        "glazeCount": 8,
+        "dragged": "P09",
+        "slot": "F3-A2"
+      },
+      "durationMs": 1669
+    },
+    {
+      "id": "UI-06",
+      "title": "offline: 3 observations queue with pending=3, survive with order once each and pending returns to 0 after reconnect",
+      "status": "pass",
+      "detail": {
+        "notes": [
+          "offline-7383cf61-1",
+          "offline-7383cf61-2",
+          "offline-7383cf61-3"
+        ],
+        "deviceId": "dev-my7iwoo9-zbsu7upq",
+        "clientSeq": [
+          1,
+          2,
+          3
+        ]
+      },
+      "durationMs": 3255
+    },
+    {
+      "id": "UI-07",
+      "title": "pending observation survives a page reload while writes are unreachable, then syncs once",
+      "status": "pass",
+      "detail": {
+        "note": "reload-7383cf61-1",
+        "clientSeq": 1,
+        "deviceId": "dev-my7iwq9u-p2ruhh2x"
+      },
+      "durationMs": 2480
+    },
+    {
+      "id": "UI-08",
+      "title": "mobile conflict banner appears with readable latest occupant and does not overwrite the slot",
+      "status": "fail",
+      "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"conflict-banner\"]') to be visible\u001b[22m\n",
+      "durationMs": 12498
+    }
+  ],
+  "finishedAt": "2026-12-28T17:00:51.800Z"
+}

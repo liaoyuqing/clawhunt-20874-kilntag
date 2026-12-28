@@ -1,0 +1,46 @@
+{
+  "schema": "kilntag-stability/1",
+  "target": "<WORK>\\runs\\cold-reference\\app",
+  "runs": [
+    {
+      "run": 1,
+      "ok": true,
+      "healthOk": true,
+      "stateStatus": 200,
+      "htmlStatus": 200,
+      "htmlHasRoot": true,
+      "stateSha256": "494c922429219d95ea0a9b28a02f771a46974634d9f9004f337dc0a1d3523003",
+      "dataFileWritten": true,
+      "dataFileBytes": 10570,
+      "logs": "KILNTAG reference server listening on 127.0.0.1:54234"
+    },
+    {
+      "run": 2,
+      "ok": true,
+      "healthOk": true,
+      "stateStatus": 200,
+      "htmlStatus": 200,
+      "htmlHasRoot": true,
+      "stateSha256": "494c922429219d95ea0a9b28a02f771a46974634d9f9004f337dc0a1d3523003",
+      "dataFileWritten": true,
+      "dataFileBytes": 10570,
+      "logs": "KILNTAG reference server listening on 127.0.0.1:55229"
+    },
+    {
+      "run": 3,
+      "ok": true,
+      "healthOk": true,
+      "stateStatus": 200,
+      "htmlStatus": 200,
+      "htmlHasRoot": true,
+      "stateSha256": "494c922429219d95ea0a9b28a02f771a46974634d9f9004f337dc0a1d3523003",
+      "dataFileWritten": true,
+      "dataFileBytes": 10570,
+      "logs": "KILNTAG reference server listening on 127.0.0.1:50308"
+    }
+  ],
+  "stable": true,
+  "built": null,
+  "startedAt": "2026-12-28T16:09:51.870Z",
+  "finishedAt": "2026-12-28T16:09:54.855Z"
+}

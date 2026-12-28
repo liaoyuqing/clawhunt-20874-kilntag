@@ -1,0 +1,229 @@
+{
+  "schema": "kilntag-verifier-report/1",
+  "label": "neg-no-mobile",
+  "target": "<WORK>\\runs\\controls3\\neg-no-mobile",
+  "runId": "63aaa15d",
+  "env": {
+    "node": "v22.22.2",
+    "platform": "win32",
+    "arch": "x64",
+    "label": "neg-no-mobile",
+    "runId": "63aaa15d",
+    "target": "<WORK>\\runs\\controls3\\neg-no-mobile",
+    "startedAt": "2026-12-28T16:57:38.518Z"
+  },
+  "fatal": null,
+  "summary": {
+    "total": 18,
+    "passed": 11,
+    "failed": 7,
+    "exitCode": 1
+  },
+  "checks": [
+    {
+      "id": "API-01",
+      "title": "GET /api/state exposes 3 firings, 18 slots, 42 pieces, 5 glazes with revision fields",
+      "status": "pass",
+      "detail": {
+        "firings": 3,
+        "slots": 18,
+        "pieces": 42,
+        "glazes": 5
+      },
+      "durationMs": 15
+    },
+    {
+      "id": "API-02",
+      "title": "health endpoint and built static app are served by the same origin",
+      "status": "pass",
+      "detail": {
+        "health": true,
+        "htmlBytes": 481
+      },
+      "durationMs": 14
+    },
+    {
+      "id": "API-03",
+      "title": "placement happy path writes the slot and bumps its revision",
+      "status": "pass",
+      "detail": {
+        "piece": "P04",
+        "slot": "F1-A2",
+        "revision": 1
+      },
+      "durationMs": 35
+    },
+    {
+      "id": "API-04",
+      "title": "validation: missing key, unknown piece/slot and bad revision are rejected without writes",
+      "status": "pass",
+      "detail": {
+        "codes": [
+          "IDEMPOTENCY_KEY_REQUIRED",
+          "PIECE_NOT_FOUND",
+          "SLOT_NOT_FOUND",
+          "BAD_REQUEST"
+        ]
+      },
+      "durationMs": 49
+    },
+    {
+      "id": "API-05",
+      "title": "occupied slot: stale revision and current revision both return 409 with latest occupant",
+      "status": "pass",
+      "detail": {
+        "codes": [
+          "STALE_REVISION",
+          "SLOT_OCCUPIED"
+        ],
+        "occupant": "P01"
+      },
+      "durationMs": 23
+    },
+    {
+      "id": "API-06",
+      "title": "a piece already booked in one firing cannot be booked into another firing",
+      "status": "pass",
+      "detail": {
+        "piece": "P01",
+        "blockedTarget": "F2-A2"
+      },
+      "durationMs": 15
+    },
+    {
+      "id": "API-07",
+      "title": "same Idempotency-Key retried three times concurrently writes once; reused key with another body returns 422",
+      "status": "pass",
+      "detail": {
+        "fresh": 1,
+        "replayed": 2,
+        "reusedStatus": 422
+      },
+      "durationMs": 47
+    },
+    {
+      "id": "API-08",
+      "title": "concurrency: 10 rounds of two devices racing for the same slot produce exactly one 200 and one 409 revealing the winner",
+      "status": "pass",
+      "detail": {
+        "rounds": 10,
+        "sample": [
+          {
+            "round": 0,
+            "firingId": "F1",
+            "slotId": "F1-B1",
+            "winner": "P06",
+            "loserCode": "STALE_REVISION"
+          },
+          {
+            "round": 1,
+            "firingId": "F2",
+            "slotId": "F2-A2",
+            "winner": "P09",
+            "loserCode": "STALE_REVISION"
+          },
+          {
+            "round": 2,
+            "firingId": "F3",
+            "slotId": "F3-A2",
+            "winner": "P10",
+            "loserCode": "STALE_REVISION"
+          }
+        ]
+      },
+      "durationMs": 182
+    },
+    {
+      "id": "API-09",
+      "title": "observations: ordered per device, gap rejected, replay deduped, payload conflict rejected",
+      "status": "pass",
+      "detail": {
+        "devA": [
+          1,
+          2
+        ],
+        "devB": [
+          1
+        ],
+        "codes": [
+          "SEQ_GAP",
+          "OBSERVATION_CONFLICT"
+        ]
+      },
+      "durationMs": 59
+    },
+    {
+      "id": "API-10",
+      "title": "state endpoint responds consistently under repeated polling (p95 under 2000 ms)",
+      "status": "pass",
+      "detail": {
+        "p95Ms": 6,
+        "maxMs": 7
+      },
+      "durationMs": 68
+    },
+    {
+      "id": "UI-01",
+      "title": "no horizontal overflow at 360x800, 768x1024 and 1440x900",
+      "status": "fail",
+      "error": "360x800: horizontal overflow (document 1120px, body 1120px, viewport 360px)",
+      "durationMs": 5391
+    },
+    {
+      "id": "UI-02",
+      "title": "mobile 360x800: piece, slot and confirm controls are at least 44x44 and not covered",
+      "status": "fail",
+      "error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"confirm-placement\"]').first() to be visible\u001b[22m\n\u001b[2m    23 × locator resolved to hidden <button disabled type=\"button\" class=\"primary\" data-testid=\"confirm-placement\">确认装入所选槽位</button>\u001b[22m\n",
+      "durationMs": 11429
+    },
+    {
+      "id": "UI-03",
+      "title": "mobile tap flow places a piece and persists it (no drag required)",
+      "status": "fail",
+      "error": "locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"slot-F1-B2\"]')\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" class=\"slot\" role=\"button\" aria-pressed=\"false\" data-occupied=\"false\" aria-label=\"槽位 B-2，空\" data-testid=\"slot-F1-B2\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <span class=\"piece-name\">青灰釉盖碗 12</span> from <section aria-label=\"坯件\" class=\"panel pieces-panel\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <h3>上层棚板</h3> from <div class=\"shelf\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <span class=\"piece-name\">青灰釉盖碗 12</span> from <section aria-label=\"坯件\" class=\"panel pieces-panel\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <h1>窑签 KILNTAG</h1> from <header class=\"topbar\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m  4 × retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <h3>上层棚板</h3> from <div class=\"shelf\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span class=\"piece-name\">青灰釉盖碗 12</span> from <section aria-label=\"坯件\" class=\"panel pieces-panel\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <h1>窑签 KILNTAG</h1> from <header class=\"topbar\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <h1>窑签 KILNTAG</h1> from <header class=\"topbar\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <h3>上层棚板</h3> from <div class=\"shelf\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <span class=\"piece-name\">青灰釉盖碗 12</span> from <section aria-label=\"坯件\" class=\"panel pieces-panel\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n",
+      "durationMs": 12075
+    },
+    {
+      "id": "UI-04",
+      "title": "tablet 768x1024 touch flow places another piece in another firing",
+      "status": "fail",
+      "error": "locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"confirm-placement\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"primary\" data-testid=\"confirm-placement\">确认装入所选槽位</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    19 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "durationMs": 12038
+    },
+    {
+      "id": "UI-05",
+      "title": "desktop 1440x900 regression: 42 pieces, glaze filter and drag-and-drop placement still work",
+      "status": "pass",
+      "detail": {
+        "total": 42,
+        "glaze": "青灰釉",
+        "glazeCount": 9,
+        "dragged": "P12",
+        "slot": "F3-A2"
+      },
+      "durationMs": 2213
+    },
+    {
+      "id": "UI-06",
+      "title": "offline: 3 observations queue with pending=3, survive with order once each and pending returns to 0 after reconnect",
+      "status": "fail",
+      "error": "locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"obs-submit\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" class=\"primary\" data-testid=\"obs-submit\">记录观察</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div tabindex=\"0\" role=\"button\" class=\"piece\" draggable=\"true\" aria-pressed=\"false\" aria-disabled=\"false\" data-testid=\"piece-P15\">…</div> from <section aria-label=\"坯件\" class=\"panel pieces-panel\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div tabindex=\"0\" role=\"button\" data-occupied=\"true\" aria-pressed=\"false\" data-testid=\"slot-F1-A1\" class=\"slot is-occupied\" aria-label=\"槽位 A-1，已放 月白釉茶杯 01\">…</div> from <div class=\"panel\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <span class=\"piece-name\">乌金釉马克杯 14</span> from <section aria-label=\"坯件\" class=\"panel pieces-panel\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"brand\">…</div> from <header class=\"topbar\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m  4 × retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div tabindex=\"0\" role=\"button\" data-occupied=\"true\" aria-pressed=\"false\" data-testid=\"slot-F1-A1\" class=\"slot is-occupied\" aria-label=\"槽位 A-1，已放 月白釉茶杯 01\">…</div> from <div class=\"panel\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span class=\"piece-name\">乌金釉马克杯 14</span> from <section aria-label=\"坯件\" class=\"panel pieces-panel\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"brand\">…</div> from <header class=\"topbar\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"brand\">…</div> from <header class=\"topbar\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div tabindex=\"0\" role=\"button\" data-occupied=\"true\" aria-pressed=\"false\" data-testid=\"slot-F1-A1\" class=\"slot is-occupied\" aria-label=\"槽位 A-1，已放 月白釉茶杯 01\">…</div> from <div class=\"panel\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n",
+      "durationMs": 11638
+    },
+    {
+      "id": "UI-07",
+      "title": "pending observation survives a page reload while writes are unreachable, then syncs once",
+      "status": "fail",
+      "error": "locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"obs-submit\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" class=\"primary\" data-testid=\"obs-submit\">记录观察</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div tabindex=\"0\" role=\"button\" class=\"piece\" draggable=\"true\" aria-pressed=\"false\" aria-disabled=\"false\" data-testid=\"piece-P15\">…</div> from <section aria-label=\"坯件\" class=\"panel pieces-panel\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div tabindex=\"0\" role=\"button\" data-occupied=\"true\" aria-pressed=\"false\" data-testid=\"slot-F1-A1\" class=\"slot is-occupied\" aria-label=\"槽位 A-1，已放 月白釉茶杯 01\">…</div> from <div class=\"panel\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <span class=\"piece-name\">乌金釉马克杯 14</span> from <section aria-label=\"坯件\" class=\"panel pieces-panel\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"brand\">…</div> from <header class=\"topbar\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m  4 × retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div tabindex=\"0\" role=\"button\" data-occupied=\"true\" aria-pressed=\"false\" data-testid=\"slot-F1-A1\" class=\"slot is-occupied\" aria-label=\"槽位 A-1，已放 月白釉茶杯 01\">…</div> from <div class=\"panel\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span class=\"piece-name\">乌金釉马克杯 14</span> from <section aria-label=\"坯件\" class=\"panel pieces-panel\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"brand\">…</div> from <header class=\"topbar\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"brand\">…</div> from <header class=\"topbar\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div tabindex=\"0\" role=\"button\" data-occupied=\"true\" aria-pressed=\"false\" data-testid=\"slot-F1-A1\" class=\"slot is-occupied\" aria-label=\"槽位 A-1，已放 月白釉茶杯 01\">…</div> from <div class=\"panel\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <span class=\"piece-name\">乌金釉马克杯 14</span> from <section aria-label=\"坯件\" class=\"panel pieces-panel\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n",
+      "durationMs": 11744
+    },
+    {
+      "id": "UI-08",
+      "title": "mobile conflict banner appears with readable latest occupant and does not overwrite the slot",
+      "status": "fail",
+      "error": "locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"slot-F1-A1\"]')\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"button\" data-occupied=\"true\" aria-pressed=\"false\" data-testid=\"slot-F1-A1\" class=\"slot is-occupied\" aria-label=\"槽位 A-1，已放 月白釉茶杯 01\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <h3>上层棚板</h3> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <span class=\"piece-name\">青灰釉盖碗 12</span> from <section aria-label=\"坯件\" class=\"panel pieces-panel\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m  2 × retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <h1>窑签 KILNTAG</h1> from <header class=\"topbar\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m  4 × retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <h3>上层棚板</h3> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span class=\"piece-name\">青灰釉盖碗 12</span> from <section aria-label=\"坯件\" class=\"panel pieces-panel\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <h1>窑签 KILNTAG</h1> from <header class=\"topbar\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <h1>窑签 KILNTAG</h1> from <header class=\"topbar\">…</header> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <h3>上层棚板</h3> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <span class=\"piece-name\">青灰釉盖碗 12</span> from <section aria-label=\"坯件\" class=\"panel pieces-panel\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n",
+      "durationMs": 12756
+    }
+  ],
+  "finishedAt": "2026-12-28T16:59:28.620Z"
+}

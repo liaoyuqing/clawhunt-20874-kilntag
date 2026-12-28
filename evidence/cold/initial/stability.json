@@ -1,0 +1,46 @@
+{
+  "schema": "kilntag-stability/1",
+  "target": "<WORK>\\runs\\cold-initial\\app",
+  "runs": [
+    {
+      "run": 1,
+      "ok": true,
+      "healthOk": true,
+      "stateStatus": 200,
+      "htmlStatus": 200,
+      "htmlShellOk": true,
+      "stateSha256": "494c922429219d95ea0a9b28a02f771a46974634d9f9004f337dc0a1d3523003",
+      "dataFileWritten": true,
+      "dataFileBytes": 10570,
+      "logs": "npm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> kilntag@1.0.0 start\n> node server/index.mjs\n\nKILNTAG initial server listening on 127.0.0.1:55050"
+    },
+    {
+      "run": 2,
+      "ok": true,
+      "healthOk": true,
+      "stateStatus": 200,
+      "htmlStatus": 200,
+      "htmlShellOk": true,
+      "stateSha256": "494c922429219d95ea0a9b28a02f771a46974634d9f9004f337dc0a1d3523003",
+      "dataFileWritten": true,
+      "dataFileBytes": 10570,
+      "logs": "npm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> kilntag@1.0.0 start\n> node server/index.mjs\n\nKILNTAG initial server listening on 127.0.0.1:59034"
+    },
+    {
+      "run": 3,
+      "ok": true,
+      "healthOk": true,
+      "stateStatus": 200,
+      "htmlStatus": 200,
+      "htmlShellOk": true,
+      "stateSha256": "494c922429219d95ea0a9b28a02f771a46974634d9f9004f337dc0a1d3523003",
+      "dataFileWritten": true,
+      "dataFileBytes": 10570,
+      "logs": "npm warn Unknown env config \"minimum-release-age\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> kilntag@1.0.0 start\n> node server/index.mjs\n\nKILNTAG initial server listening on 127.0.0.1:54684"
+    }
+  ],
+  "stable": true,
+  "built": null,
+  "startedAt": "2026-12-28T16:48:12.833Z",
+  "finishedAt": "2026-12-28T16:48:40.075Z"
+}

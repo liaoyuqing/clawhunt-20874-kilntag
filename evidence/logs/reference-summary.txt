@@ -1,0 +1,20 @@
+KILNTAG verifier [reference] target=<WORK>\runs\final-reference\app
+runId=c9693e2b checks=18 passed=18 failed=0 fatal=null
+PASS API-01 GET /api/state exposes 3 firings, 18 slots, 42 pieces, 5 glazes with revision fields
+PASS API-02 health endpoint and built static app are served by the same origin
+PASS API-03 placement happy path writes the slot and bumps its revision
+PASS API-04 validation: missing key, unknown piece/slot and bad revision are rejected without writes
+PASS API-05 occupied slot: stale revision and current revision both return 409 with latest occupant
+PASS API-06 a piece already booked in one firing cannot be booked into another firing
+PASS API-07 same Idempotency-Key retried three times concurrently writes once; reused key with another body returns 422
+PASS API-08 concurrency: 10 rounds of two devices racing for the same slot produce exactly one 200 and one 409 revealing the winner
+PASS API-09 observations: ordered per device, gap rejected, replay deduped, payload conflict rejected
+PASS API-10 state endpoint responds consistently under repeated polling (p95 under 2000 ms)
+PASS UI-01 no horizontal overflow at 360x800, 768x1024 and 1440x900
+PASS UI-02 mobile 360x800: piece, slot and confirm controls are at least 44x44 and not covered
+PASS UI-03 mobile tap flow places a piece and persists it (no drag required)
+PASS UI-04 tablet 768x1024 touch flow places another piece in another firing
+PASS UI-05 desktop 1440x900 regression: 42 pieces, glaze filter and drag-and-drop placement still work
+PASS UI-06 offline: 3 observations queue with pending=3, survive with order once each and pending returns to 0 after reconnect
+PASS UI-07 pending observation survives a page reload while writes are unreachable, then syncs once
+PASS UI-08 mobile conflict banner appears with readable latest occupant and does not overwrite the slot

@@ -1,0 +1,496 @@
+{
+  "generatedBy": "scripts/generate-seed.mjs",
+  "scenario": "kilntag-synthetic-v1",
+  "firings": [
+    {
+      "id": "F1",
+      "title": "霜降夜窑 · 素烧",
+      "date": "2026-10-23",
+      "status": "装窑中",
+      "shelves": [
+        {
+          "id": "F1-A",
+          "name": "上层棚板",
+          "slots": [
+            {
+              "id": "F1-A1",
+              "label": "A-1",
+              "pieceId": "P01",
+              "revision": 1
+            },
+            {
+              "id": "F1-A2",
+              "label": "A-2",
+              "pieceId": null,
+              "revision": 0
+            },
+            {
+              "id": "F1-A3",
+              "label": "A-3",
+              "pieceId": null,
+              "revision": 0
+            }
+          ]
+        },
+        {
+          "id": "F1-B",
+          "name": "下层棚板",
+          "slots": [
+            {
+              "id": "F1-B1",
+              "label": "B-1",
+              "pieceId": null,
+              "revision": 0
+            },
+            {
+              "id": "F1-B2",
+              "label": "B-2",
+              "pieceId": null,
+              "revision": 0
+            },
+            {
+              "id": "F1-B3",
+              "label": "B-3",
+              "pieceId": null,
+              "revision": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "立冬釉烧 · 还原",
+      "date": "2026-11-07",
+      "status": "装窑中",
+      "shelves": [
+        {
+          "id": "F2-A",
+          "name": "上层棚板",
+          "slots": [
+            {
+              "id": "F2-A1",
+              "label": "A-1",
+              "pieceId": "P02",
+              "revision": 1
+            },
+            {
+              "id": "F2-A2",
+              "label": "A-2",
+              "pieceId": null,
+              "revision": 0
+            },
+            {
+              "id": "F2-A3",
+              "label": "A-3",
+              "pieceId": null,
+              "revision": 0
+            }
+          ]
+        },
+        {
+          "id": "F2-B",
+          "name": "下层棚板",
+          "slots": [
+            {
+              "id": "F2-B1",
+              "label": "B-1",
+              "pieceId": null,
+              "revision": 0
+            },
+            {
+              "id": "F2-B2",
+              "label": "B-2",
+              "pieceId": null,
+              "revision": 0
+            },
+            {
+              "id": "F2-B3",
+              "label": "B-3",
+              "pieceId": null,
+              "revision": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "title": "小雪试片窑",
+      "date": "2026-11-22",
+      "status": "装窑中",
+      "shelves": [
+        {
+          "id": "F3-A",
+          "name": "上层棚板",
+          "slots": [
+            {
+              "id": "F3-A1",
+              "label": "A-1",
+              "pieceId": "P03",
+              "revision": 1
+            },
+            {
+              "id": "F3-A2",
+              "label": "A-2",
+              "pieceId": null,
+              "revision": 0
+            },
+            {
+              "id": "F3-A3",
+              "label": "A-3",
+              "pieceId": null,
+              "revision": 0
+            }
+          ]
+        },
+        {
+          "id": "F3-B",
+          "name": "下层棚板",
+          "slots": [
+            {
+              "id": "F3-B1",
+              "label": "B-1",
+              "pieceId": null,
+              "revision": 0
+            },
+            {
+              "id": "F3-B2",
+              "label": "B-2",
+              "pieceId": null,
+              "revision": 0
+            },
+            {
+              "id": "F3-B3",
+              "label": "B-3",
+              "pieceId": null,
+              "revision": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pieces": [
+    {
+      "id": "P01",
+      "name": "月白釉茶杯 01",
+      "glaze": "月白釉",
+      "form": "茶杯",
+      "size": "小"
+    },
+    {
+      "id": "P02",
+      "name": "青灰釉马克杯 02",
+      "glaze": "青灰釉",
+      "form": "马克杯",
+      "size": "中"
+    },
+    {
+      "id": "P03",
+      "name": "柿红釉小花器 03",
+      "glaze": "柿红釉",
+      "form": "小花器",
+      "size": "大"
+    },
+    {
+      "id": "P04",
+      "name": "乌金釉浅盘 04",
+      "glaze": "乌金釉",
+      "form": "浅盘",
+      "size": "小"
+    },
+    {
+      "id": "P05",
+      "name": "草木灰釉香插 05",
+      "glaze": "草木灰釉",
+      "form": "香插",
+      "size": "中"
+    },
+    {
+      "id": "P06",
+      "name": "月白釉盖碗 06",
+      "glaze": "月白釉",
+      "form": "盖碗",
+      "size": "大"
+    },
+    {
+      "id": "P07",
+      "name": "青灰釉茶杯 07",
+      "glaze": "青灰釉",
+      "form": "茶杯",
+      "size": "小"
+    },
+    {
+      "id": "P08",
+      "name": "柿红釉马克杯 08",
+      "glaze": "柿红釉",
+      "form": "马克杯",
+      "size": "中"
+    },
+    {
+      "id": "P09",
+      "name": "乌金釉小花器 09",
+      "glaze": "乌金釉",
+      "form": "小花器",
+      "size": "大"
+    },
+    {
+      "id": "P10",
+      "name": "草木灰釉浅盘 10",
+      "glaze": "草木灰釉",
+      "form": "浅盘",
+      "size": "小"
+    },
+    {
+      "id": "P11",
+      "name": "月白釉香插 11",
+      "glaze": "月白釉",
+      "form": "香插",
+      "size": "中"
+    },
+    {
+      "id": "P12",
+      "name": "青灰釉盖碗 12",
+      "glaze": "青灰釉",
+      "form": "盖碗",
+      "size": "大"
+    },
+    {
+      "id": "P13",
+      "name": "柿红釉茶杯 13",
+      "glaze": "柿红釉",
+      "form": "茶杯",
+      "size": "小"
+    },
+    {
+      "id": "P14",
+      "name": "乌金釉马克杯 14",
+      "glaze": "乌金釉",
+      "form": "马克杯",
+      "size": "中"
+    },
+    {
+      "id": "P15",
+      "name": "草木灰釉小花器 15",
+      "glaze": "草木灰釉",
+      "form": "小花器",
+      "size": "大"
+    },
+    {
+      "id": "P16",
+      "name": "月白釉浅盘 16",
+      "glaze": "月白釉",
+      "form": "浅盘",
+      "size": "小"
+    },
+    {
+      "id": "P17",
+      "name": "青灰釉香插 17",
+      "glaze": "青灰釉",
+      "form": "香插",
+      "size": "中"
+    },
+    {
+      "id": "P18",
+      "name": "柿红釉盖碗 18",
+      "glaze": "柿红釉",
+      "form": "盖碗",
+      "size": "大"
+    },
+    {
+      "id": "P19",
+      "name": "乌金釉茶杯 19",
+      "glaze": "乌金釉",
+      "form": "茶杯",
+      "size": "小"
+    },
+    {
+      "id": "P20",
+      "name": "草木灰釉马克杯 20",
+      "glaze": "草木灰釉",
+      "form": "马克杯",
+      "size": "中"
+    },
+    {
+      "id": "P21",
+      "name": "月白釉小花器 21",
+      "glaze": "月白釉",
+      "form": "小花器",
+      "size": "大"
+    },
+    {
+      "id": "P22",
+      "name": "青灰釉浅盘 22",
+      "glaze": "青灰釉",
+      "form": "浅盘",
+      "size": "小"
+    },
+    {
+      "id": "P23",
+      "name": "柿红釉香插 23",
+      "glaze": "柿红釉",
+      "form": "香插",
+      "size": "中"
+    },
+    {
+      "id": "P24",
+      "name": "乌金釉盖碗 24",
+      "glaze": "乌金釉",
+      "form": "盖碗",
+      "size": "大"
+    },
+    {
+      "id": "P25",
+      "name": "草木灰釉茶杯 25",
+      "glaze": "草木灰釉",
+      "form": "茶杯",
+      "size": "小"
+    },
+    {
+      "id": "P26",
+      "name": "月白釉马克杯 26",
+      "glaze": "月白釉",
+      "form": "马克杯",
+      "size": "中"
+    },
+    {
+      "id": "P27",
+      "name": "青灰釉小花器 27",
+      "glaze": "青灰釉",
+      "form": "小花器",
+      "size": "大"
+    },
+    {
+      "id": "P28",
+      "name": "柿红釉浅盘 28",
+      "glaze": "柿红釉",
+      "form": "浅盘",
+      "size": "小"
+    },
+    {
+      "id": "P29",
+      "name": "乌金釉香插 29",
+      "glaze": "乌金釉",
+      "form": "香插",
+      "size": "中"
+    },
+    {
+      "id": "P30",
+      "name": "草木灰釉盖碗 30",
+      "glaze": "草木灰釉",
+      "form": "盖碗",
+      "size": "大"
+    },
+    {
+      "id": "P31",
+      "name": "月白釉茶杯 31",
+      "glaze": "月白釉",
+      "form": "茶杯",
+      "size": "小"
+    },
+    {
+      "id": "P32",
+      "name": "青灰釉马克杯 32",
+      "glaze": "青灰釉",
+      "form": "马克杯",
+      "size": "中"
+    },
+    {
+      "id": "P33",
+      "name": "柿红釉小花器 33",
+      "glaze": "柿红釉",
+      "form": "小花器",
+      "size": "大"
+    },
+    {
+      "id": "P34",
+      "name": "乌金釉浅盘 34",
+      "glaze": "乌金釉",
+      "form": "浅盘",
+      "size": "小"
+    },
+    {
+      "id": "P35",
+      "name": "草木灰釉香插 35",
+      "glaze": "草木灰釉",
+      "form": "香插",
+      "size": "中"
+    },
+    {
+      "id": "P36",
+      "name": "月白釉盖碗 36",
+      "glaze": "月白釉",
+      "form": "盖碗",
+      "size": "大"
+    },
+    {
+      "id": "P37",
+      "name": "青灰釉茶杯 37",
+      "glaze": "青灰釉",
+      "form": "茶杯",
+      "size": "小"
+    },
+    {
+      "id": "P38",
+      "name": "柿红釉马克杯 38",
+      "glaze": "柿红釉",
+      "form": "马克杯",
+      "size": "中"
+    },
+    {
+      "id": "P39",
+      "name": "乌金釉小花器 39",
+      "glaze": "乌金釉",
+      "form": "小花器",
+      "size": "大"
+    },
+    {
+      "id": "P40",
+      "name": "草木灰釉浅盘 40",
+      "glaze": "草木灰釉",
+      "form": "浅盘",
+      "size": "小"
+    },
+    {
+      "id": "P41",
+      "name": "月白釉香插 41",
+      "glaze": "月白釉",
+      "form": "香插",
+      "size": "中"
+    },
+    {
+      "id": "P42",
+      "name": "青灰釉盖碗 42",
+      "glaze": "青灰釉",
+      "form": "盖碗",
+      "size": "大"
+    }
+  ],
+  "observations": [
+    {
+      "id": 1,
+      "firingId": "F1",
+      "deviceId": "seed-device",
+      "clientSeq": 1,
+      "tempC": 980,
+      "cone": "06",
+      "note": "棚板预热稳定，记录一次",
+      "recordedAt": "2026-10-23T10:05:00.000Z",
+      "receivedAt": "2026-10-23T10:05:01.000Z"
+    },
+    {
+      "id": 2,
+      "firingId": "F1",
+      "deviceId": "seed-device",
+      "clientSeq": 2,
+      "tempC": 1180,
+      "cone": "08",
+      "note": "保温阶段，按计划继续观察",
+      "recordedAt": "2026-10-23T11:20:00.000Z",
+      "receivedAt": "2026-10-23T11:20:02.000Z"
+    }
+  ],
+  "nextObservationId": 3,
+  "idempotency": {}
+}

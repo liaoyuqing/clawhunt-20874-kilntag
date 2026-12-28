@@ -1,0 +1,85 @@
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: #f3efe6;
+  color: #2a2521;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 14px;
+}
+
+button, input, select { font: inherit; }
+
+/* Office desktop layout. Fixed to a wide workstation canvas. */
+.app {
+  min-width: 1120px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 32px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; border-radius: 10px;
+  background: #9a3f24; color: #fff; font-size: 22px; font-weight: 700;
+}
+.brand h1 { margin: 0; font-size: 21px; }
+.subtitle { margin: 0; font-size: 12px; color: #6b625a; }
+
+.topbar-controls { display: flex; gap: 14px; width: 460px; }
+.field { display: flex; flex-direction: column; gap: 4px; flex: 1; font-size: 12px; color: #6b625a; }
+select, input { height: 34px; padding: 4px 8px; border: 1px solid #cfc2b0; border-radius: 6px; background: #fff; font-size: 14px; }
+
+.layout { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+.board { display: grid; gap: 16px; }
+
+.panel { background: #fffdf9; border: 1px solid #d9cdbd; border-radius: 10px; padding: 16px; }
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.panel-head h2 { margin: 0; font-size: 17px; }
+.hint { font-size: 12px; color: #6b625a; }
+
+.pieces-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.piece {
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  min-height: 38px; padding: 6px 8px;
+  border: 1px solid #d9cdbd; border-radius: 8px; background: #fff;
+  cursor: grab; user-select: none;
+}
+.piece.is-dragging { opacity: 0.5; }
+.piece-name { font-size: 13px; font-weight: 600; }
+.piece-meta { font-size: 11px; color: #6b625a; }
+
+.shelf { margin-top: 12px; }
+.shelf h3 { margin: 0 0 8px; font-size: 14px; color: #6b625a; }
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.slot {
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  min-height: 54px; padding: 8px;
+  border: 1px dashed #cfc2b0; border-radius: 8px; background: #fff;
+  text-align: center;
+}
+.slot.is-occupied { border-style: solid; background: #f3ece1; }
+.slot-label { font-size: 13px; font-weight: 700; }
+.slot-occupant { font-size: 11px; color: #6b625a; }
+
+.notice { margin-bottom: 10px; padding: 8px 10px; border-radius: 6px; background: #e4f3ee; color: #14513f; }
+.alert { margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: #fbeae3; color: #6d2410; }
+.loading { color: #6b625a; padding: 12px 0; }
+
+.obs-form { display: grid; grid-template-columns: 130px 110px 1fr auto; gap: 10px; align-items: end; }
+.obs-form button { height: 34px; padding: 0 16px; border: 0; border-radius: 6px; background: #9a3f24; color: #fff; cursor: pointer; }
+
+.obs-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.obs-list li { display: flex; gap: 10px; padding: 6px 8px; border-radius: 6px; background: #f7f2e9; font-size: 13px; }
+.obs-list .obs-time { font-weight: 600; color: #7c2f18; }
+.obs-list .empty { color: #6b625a; background: transparent; }

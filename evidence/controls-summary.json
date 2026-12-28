@@ -1,0 +1,131 @@
+{
+  "schema": "kilntag-controls-summary/1",
+  "generatedAt": "2026-12-28T17:03:25.197Z",
+  "reference": "reference/kilntag",
+  "verifier": "verify/run.mjs",
+  "method": "Each control is a full copy of the reference app with a targeted transform; node_modules is a junction to the installed reference dependencies and the verifier builds each copy and runs all checks against a fresh data file.",
+  "allExpectationsMet": true,
+  "controls": [
+    {
+      "name": "neg-no-mobile",
+      "kind": "negative",
+      "description": "desktop-only layout: fixed 1120px min-width and mobile confirm/slot targets removed",
+      "expectedFailedChecks": [
+        "UI-01",
+        "UI-02",
+        "UI-03",
+        "UI-04"
+      ],
+      "exitCode": 1,
+      "totalChecks": 18,
+      "passed": 11,
+      "failedChecks": [
+        "UI-01",
+        "UI-02",
+        "UI-03",
+        "UI-04",
+        "UI-06",
+        "UI-07",
+        "UI-08"
+      ],
+      "fatal": null,
+      "expectationMet": true,
+      "reasons": [
+        "exit code 1 != 0 as expected",
+        "failed checks: UI-01,UI-02,UI-03,UI-04,UI-06,UI-07,UI-08"
+      ],
+      "report": "evidence/controls/neg-no-mobile-report.json",
+      "log": "evidence/controls/neg-no-mobile.log"
+    },
+    {
+      "name": "neg-stale-write-wins",
+      "kind": "negative",
+      "description": "evasive: placement ignores slot revision and occupancy, last write wins",
+      "expectedFailedChecks": [
+        "API-05",
+        "API-08",
+        "UI-08"
+      ],
+      "exitCode": 1,
+      "totalChecks": 18,
+      "passed": 15,
+      "failedChecks": [
+        "API-05",
+        "API-08",
+        "UI-08"
+      ],
+      "fatal": null,
+      "expectationMet": true,
+      "reasons": [
+        "exit code 1 != 0 as expected",
+        "failed checks: API-05,API-08,UI-08"
+      ],
+      "report": "evidence/controls/neg-stale-write-wins-report.json",
+      "log": "evidence/controls/neg-stale-write-wins.log"
+    },
+    {
+      "name": "neg-no-idempotency",
+      "kind": "negative",
+      "description": "evasive: Idempotency-Key header accepted but never deduplicates retries",
+      "expectedFailedChecks": [
+        "API-07"
+      ],
+      "exitCode": 1,
+      "totalChecks": 18,
+      "passed": 17,
+      "failedChecks": [
+        "API-07"
+      ],
+      "fatal": null,
+      "expectationMet": true,
+      "reasons": [
+        "exit code 1 != 0 as expected",
+        "failed checks: API-07"
+      ],
+      "report": "evidence/controls/neg-no-idempotency-report.json",
+      "log": "evidence/controls/neg-no-idempotency.log"
+    },
+    {
+      "name": "neg-no-offline-queue",
+      "kind": "negative",
+      "description": "evasive: observation form posts directly and keeps nothing on the device",
+      "expectedFailedChecks": [
+        "UI-06",
+        "UI-07"
+      ],
+      "exitCode": 1,
+      "totalChecks": 18,
+      "passed": 16,
+      "failedChecks": [
+        "UI-06",
+        "UI-07"
+      ],
+      "fatal": null,
+      "expectationMet": true,
+      "reasons": [
+        "exit code 1 != 0 as expected",
+        "failed checks: UI-06,UI-07"
+      ],
+      "report": "evidence/controls/neg-no-offline-queue-report.json",
+      "log": "evidence/controls/neg-no-offline-queue.log"
+    },
+    {
+      "name": "pos-alt-correct",
+      "kind": "positive",
+      "description": "different correct implementation: 12ms server latency, different messages/order/styles, extra state field, DOM mount id=app instead of root, server entry renamed to server/entry-alt.mjs",
+      "expectedFailedChecks": [],
+      "exitCode": 0,
+      "totalChecks": 18,
+      "passed": 18,
+      "failedChecks": [],
+      "fatal": null,
+      "expectationMet": true,
+      "reasons": [
+        "exit 0 with all 18 checks passing"
+      ],
+      "report": "evidence/controls/pos-alt-correct-report.json",
+      "log": "evidence/controls/pos-alt-correct.log"
+    }
+  ],
+  "note": "Copied from a real controls run; report/log paths rewritten to their evidence copies. exitCode, counts, failedChecks and expectationMet are unchanged."
+}

@@ -1,0 +1,17 @@
+# local runtime + caches (never commit)
+node_modules/
+dist/
+*.log
+runs/
+verify/out/
+data/runtime.json
+data/db.json
+.cache/
+coverage/
+
+# internal delivery bookkeeping (not part of the public task package)
+/REVIEW.md
+/REVIEW-ROUND-*.md
+/BLOCKER.md
+/session-id.txt
+/DELIVERY-*.md

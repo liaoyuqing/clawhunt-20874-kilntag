@@ -1,0 +1,23 @@
+{
+  "note": "Each cold run started with an empty cache directory created by the delivery process; npm ci populated it from the registry.",
+  "caches": {
+    "initial": {
+      "dir": "runs/cold-initial/npm-cache",
+      "entries": [
+        "_cacache",
+        "_logs",
+        "_update-notifier-last-checked"
+      ],
+      "freshAtStart": true
+    },
+    "reference": {
+      "dir": "runs/cold-reference/npm-cache",
+      "entries": [
+        "_cacache",
+        "_logs",
+        "_update-notifier-last-checked"
+      ],
+      "freshAtStart": true
+    }
+  }
+}

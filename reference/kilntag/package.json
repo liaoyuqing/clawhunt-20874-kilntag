@@ -1,0 +1,22 @@
+{
+  "name": "kilntag",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "KILNTAG - shared pottery studio kiln booking desk (React + Node)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server/index.mjs",
+    "test": "node --test tests/api.test.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "vite": "^7.0.0"
+  }
+}

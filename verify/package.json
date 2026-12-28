@@ -1,0 +1,9 @@
+{
+  "name": "kilntag-verifier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent black-box verifier for the KILNTAG cross-device kiln task",
+  "scripts": { "verify": "node run.mjs", "controls": "node controls.mjs" },
+  "devDependencies": { "playwright": "1.66.1" }
+}
