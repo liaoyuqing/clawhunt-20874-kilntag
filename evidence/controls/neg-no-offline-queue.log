@@ -1,0 +1,41 @@
+build: npm run build
+RUN  API-01 GET /api/state exposes 3 firings, 18 slots, 42 pieces, 5 glazes with revision fields
+PASS API-01
+RUN  API-02 health endpoint and built static app are served by the same origin
+PASS API-02
+RUN  API-03 placement happy path writes the slot and bumps its revision
+PASS API-03
+RUN  API-04 validation: missing key, unknown piece/slot and bad revision are rejected without writes
+PASS API-04
+RUN  API-05 occupied slot: stale revision and current revision both return 409 with latest occupant
+PASS API-05
+RUN  API-06 a piece already booked in one firing cannot be booked into another firing
+PASS API-06
+RUN  API-07 same Idempotency-Key retried three times concurrently writes once; reused key with another body returns 422
+PASS API-07
+RUN  API-08 concurrency: 10 rounds of two devices racing for the same slot produce exactly one 200 and one 409 revealing the winner
+PASS API-08
+RUN  API-09 observations: ordered per device, gap rejected, replay deduped, payload conflict rejected
+PASS API-09
+RUN  API-10 state endpoint responds consistently under repeated polling (p95 under 2000 ms)
+PASS API-10
+RUN  UI-01 no horizontal overflow at 360x800, 768x1024 and 1440x900
+PASS UI-01
+RUN  UI-02 mobile 360x800: piece, slot and confirm controls are at least 44x44 and not covered
+PASS UI-02
+RUN  UI-03 mobile tap flow places a piece and persists it (no drag required)
+PASS UI-03
+RUN  UI-04 tablet 768x1024 touch flow places another piece in another firing
+PASS UI-04
+RUN  UI-05 desktop 1440x900 regression: 42 pieces, glaze filter and drag-and-drop placement still work
+PASS UI-05
+RUN  UI-06 offline: 3 observations queue with pending=3, survive with order once each and pending returns to 0 after reconnect
+FAIL UI-06 :: timed out waiting for pending-count=1
+RUN  UI-07 pending observation survives a page reload while writes are unreachable, then syncs once
+FAIL UI-07 :: timed out waiting for pending-count=1 before reload
+RUN  UI-08 mobile conflict banner appears with readable latest occupant and does not overwrite the slot
+PASS UI-08
+
+SUMMARY total=18 passed=16 failed=2 fatal=null report=<WORK>\runs\controls3\neg-no-offline-queue-report\report.json
+
+--- stderr ---

@@ -38,19 +38,29 @@ function copyRef(dst) {
   fs.symlinkSync(path.join(REF, 'node_modules'), path.join(dst, 'node_modules'), 'junction');
 }
 
+function readLf(file) {
+  // Checkouts on Windows may still be CRLF when the repo has no .gitattributes
+  // or when a user rewrites line endings; anchors are always expressed in LF.
+  return fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+}
+
 function replaceOnce(file, from, to) {
-  const text = fs.readFileSync(file, 'utf8');
-  const count = text.split(from).length - 1;
-  if (count !== 1) throw new Error('replacement anchor expected once in ' + file + ', found ' + count + ': ' + from.slice(0, 80));
-  fs.writeFileSync(file, text.replace(from, to), 'utf8');
+  const text = readLf(file);
+  const f = String(from).replace(/\r\n/g, '\n');
+  const t = String(to).replace(/\r\n/g, '\n');
+  const count = text.split(f).length - 1;
+  if (count !== 1) throw new Error('replacement anchor expected once in ' + file + ', found ' + count + ': ' + f.slice(0, 80));
+  fs.writeFileSync(file, text.replace(f, t), 'utf8');
 }
 
 function cutBetween(file, startMarker, endMarker) {
-  const text = fs.readFileSync(file, 'utf8');
-  const start = text.indexOf(startMarker);
-  if (start === -1) throw new Error('cut start marker missing in ' + file + ': ' + startMarker.slice(0, 80));
-  const end = text.indexOf(endMarker, start + startMarker.length);
-  if (end === -1) throw new Error('cut end marker missing in ' + file + ': ' + endMarker.slice(0, 80));
+  const text = readLf(file);
+  const startMarkerLf = String(startMarker).replace(/\r\n/g, '\n');
+  const endMarkerLf = String(endMarker).replace(/\r\n/g, '\n');
+  const start = text.indexOf(startMarkerLf);
+  if (start === -1) throw new Error('cut start marker missing in ' + file + ': ' + startMarkerLf.slice(0, 80));
+  const end = text.indexOf(endMarkerLf, start + startMarkerLf.length);
+  if (end === -1) throw new Error('cut end marker missing in ' + file + ': ' + endMarkerLf.slice(0, 80));
   fs.writeFileSync(file, text.slice(0, start) + text.slice(end), 'utf8');
 }
 

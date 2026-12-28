@@ -1,23 +1,31 @@
+#!/usr/bin/env node
+// Regenerate evidence/checksums.sha256 from the files that are actually in the
+// git index (= will be in the repository). Text files are hashed after
+// normalizing CRLF to LF, which is exactly what git stores for this repo
+// (.gitattributes: * text=auto eol=lf); binary files are hashed as-is.
+// Run after "git add -A" so new files are staged.
+// Usage: node verify/make-checksums.mjs <repoRoot>
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-const ROOT = process.argv[2];
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', 'runs', 'out', '__pycache__', '.cache']);
-const SKIP_FILES = new Set(['REVIEW.md', 'session-id.txt', 'BLOCKER.md', 'checksums.sha256']);
-const files = [];
-(function walk(rel) {
-  const abs = path.join(ROOT, rel);
-  for (const ent of fs.readdirSync(abs, { withFileTypes: true })) {
-    if (SKIP_FILES.has(ent.name) || /^REVIEW-ROUND-/.test(ent.name) || /^DELIVERY-/.test(ent.name)) continue;
-    const rel2 = rel ? rel + '/' + ent.name : ent.name;
-    if (ent.isDirectory()) { if (!SKIP_DIRS.has(ent.name)) walk(rel2); }
-    else if (ent.isFile()) files.push(rel2);
-  }
-})('');
-files.sort();
+
+const ROOT = path.resolve(process.argv[2] || path.join(path.dirname(new URL(import.meta.url).pathname), '..'));
+const MANIFEST = 'evidence/checksums.sha256';
+const raw = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }).toString('utf8');
+const files = raw.split('\0').filter(Boolean).filter(function (rel) { return rel !== MANIFEST; }).sort();
+const missing = files.filter(function (rel) { return !fs.existsSync(path.join(ROOT, rel)); });
+if (missing.length) {
+  process.stderr.write('tracked files missing from working tree:\n' + missing.map(function (f) { return '  ' + f; }).join('\n') + '\n');
+  process.exit(1);
+}
 const lines = files.map(function (rel) {
-  const hash = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex');
+  let buf = fs.readFileSync(path.join(ROOT, rel));
+  if (buf.indexOf(0) === -1) buf = Buffer.from(buf.toString('utf8').replace(/\r\n/g, '\n'), 'utf8');
+  const hash = crypto.createHash('sha256').update(buf).digest('hex');
   return hash + '  ' + rel;
 });
-fs.writeFileSync(path.join(ROOT, 'evidence', 'checksums.sha256'), lines.join('\n') + '\n');
-process.stdout.write('checksums files=' + files.length + '\n');
+const out = path.join(ROOT, MANIFEST);
+fs.mkdirSync(path.dirname(out), { recursive: true });
+fs.writeFileSync(out, lines.join('\n') + '\n', 'utf8');
+process.stdout.write('checksums listed=' + files.length + ' (git-tracked files excluding ' + MANIFEST + '), text files LF-normalized\n');

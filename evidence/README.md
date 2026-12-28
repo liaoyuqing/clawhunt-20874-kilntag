@@ -1,6 +1,6 @@
 # EVIDENCE · 实测证据索引
 
-本目录所有日志、报告与摘要都来自本单在本机的真实运行（Windows x64、Node v22.22.2、npm 11.12.1、Playwright 1.66.1 + 无头 Chromium）。复制进仓库时**只**做了两件事：把本机绝对路径替换为 `<WORK>` / `<WORKPARENT>` / `<BASE>` / `<NODE_HOME>` / `<USERPROFILE>` 之类的标记，并去掉终端 ANSI 颜色码；退出码、计数、耗时、断言内容与哈希均未改动。原始产物在交付工作机的 `runs/` 目录（不入库）。
+本目录所有日志、报告与摘要都来自本单在本机的真实运行（Windows x64、Node v22.22.2、npm 11.12.1、Playwright 1.66.1 + 无头 Chromium）。`.gitignore` 的 `*.log` 已被 `!evidence/**/*.log` 具名放行，所以 `evidence/` 下的 `.log` 都真实入库；`runs/`、`verify/out/` 等本机运行目录不入库。仓库根 `.gitattributes` 为 `* text=auto eol=lf`，所有文本入库与检出均为 LF。复制进仓库时**只**做了两件事：把本机绝对路径替换为 `<WORK>` / `<WORKPARENT>` / `<BASE>` / `<NODE_HOME>` / `<USERPROFILE>` 之类的标记，并去掉终端 ANSI 颜色码；退出码、计数、耗时、断言内容与哈希均未改动。原始产物在交付工作机的 `runs/` 目录（不入库）。
 
 ## 文件对照
 
@@ -15,12 +15,12 @@
 | `cold/reference/stability.json` | 同 stability 命令 | stable=true，三次状态哈希相同 |
 | `cold/cache-entries.json` | 冷运行结束后列举两个新建缓存目录 | 每份缓存运行前为空，结束后含 `_cacache`、`_logs`、`_update-notifier-last-checked` |
 | `stability-reference.json` `stability-initial.json` | 对 `reference/kilntag` 与 `workspace/kilntag` 各执行 `node verify/stability.mjs --runs 3` | 两个工程均 3/3 启动成功，规范化状态 SHA-256 均为 `494c922429219d95ea0a9b28a02f771a46974634d9f9004f337dc0a1d3523003` |
-| `controls-summary.json` | `node verify/controls.mjs --out runs/controls2`（见 `controls/controls.log`） | allExpectationsMet=true；4 负对照均按目标断言失败且 exit 1；正对照 18/18 exit 0 |
+| `controls-summary.json` | 在**全新默认 Windows clone**（`core.autocrlf` 默认值）中运行 `node verify/controls.mjs --out runs/controls-r2`（见 `controls/controls.log`） | allExpectationsMet=true；4 负对照均按目标断言失败且 exit 1；正对照 18/18 exit 0 |
 | `controls/<name>-report.json` `controls/<name>.log` | 同一对照运行中逐份生成的 verifier 报告与输出 | 见各报告的 `summary` 与 `checks[].error` |
 | `package-check.json` | `node verify/package-check.mjs` | 28 项必备文件齐全、种子同哈希、锁文件直接依赖范围一致、ok=true |
 | `third-party-inventory.json` | `node verify/build-third-party.mjs <WORK>` | 117 个包：65 个随附许可证原文、52 个以 package.json/npm 元数据声明（未安装的其他平台可选二进制）；许可证集合 MIT / Apache-2.0 / CC-BY-4.0 / ISC / BSD-3-Clause |
 | `structure.txt` | `node verify/assemble-evidence.mjs <WORK>` 的仓库文件清点 | 文件清单与字节数（不含 `runs/`、`node_modules/`、`dist/`、`verify/out/` 与内部交接文件） |
-| `checksums.sha256` | 在全部文档定稿后对入库文件计算 SHA-256 | 用于核对证据与源码未被调包 |
+| `checksums.sha256` | `node verify/make-checksums.mjs <WORK>`：只列 git 索引里真实入库的文件（`git ls-files`，排除清单自身），对仓库 LF 归一后的 blob 计算 SHA-256 | `node verify/check-checksums.mjs` 在默认 Windows clone 与 LF clone 均 0 missing / 0 mismatch（文本先归一 CRLF→LF 再哈希） |
 
 ## 对照矩阵结果摘录（controls-summary.json）
 

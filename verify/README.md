@@ -59,3 +59,11 @@ node verify/controls.mjs --out <controls-dir>
 - 每轮检查都使用同一服务的累计状态：种子每个窑次有 5 个空槽（共 15 个）与 39 件未入窑坯件。最坏情况下：F1 被 API-03 与 API-07 各消耗 1 个空槽、API-08 的 4 轮里 F1 的两件竞争坯件都首次入窑再消耗 2 个，剩 1 个；UI-03 再消耗最后 1 个，因此全部 18 项跑完时 F1 余 0 个空槽，F2 余 2 个、F3 余 2 个——没有任何用例依赖「还有第 16 个空槽」，也没有用例以空槽耗尽失败。API-08 在每窑的 3–4 轮里复用同一对坯件，后续轮次靠同窑移动释放旧槽。若候选实现消耗更多槽位（如一次成功写占多槽），那属于对契约的偏离，报告会以具体的空槽耗尽断言暴露。
 - **已知覆盖边界（不写成已验证）**：① 同窑移动后旧槽释放、`freedSlot` 字段与「同件放回原槽 200 且 revision 不变」没有单独断言（API-08 会实际走到同窑移动，但只断言目标槽）；② 观察 4xx 冲突保留草稿并显示 `obs-error`、刷新后再次入队时 clientSeq 续接、5xx 退避间隔、不同窑次队列互不阻塞没有单独断言；③ 浏览器级「旧页面用旧 revision 确认触发 STALE_REVISION 横幅」没有单测（并发语义由 API-08 覆盖，冲突横幅由 UI-08 以 SLOT_OCCUPIED 覆盖）；④ 键盘操作未单独跑用例（参考解有 role=button 与 Enter/Space 处理）；⑤ 仅 Chromium；未覆盖真实移动设备硬件/触屏、多进程或多实例并发的文件锁、长时间 soak、鉴权与公网部署安全（契约明确为本地练习环境、无鉴权）。
 - 独立复核由独立上下文复核角色完成，见 `REVIEW-AC3.md`；不是外部人类工程师审计。
+
+## 行尾、校验与跨平台复现
+
+- 仓库根 `.gitattributes` 为 `* text=auto eol=lf`（并对 `*.log` / `*.sha256` 显式 `eol=lf`）：文本入库与检出统一 LF，默认 Windows clone（`core.autocrlf=true`）与 `core.autocrlf=false` clone 得到的文本一致。
+- `controls.mjs` 的 `replaceOnce` / `cutBetween` 先把读入文本与锚点的 `\r\n` 归一为 `\n` 再匹配与替换，因此即使工作树仍是 CRLF（人为改写或旧 clone）也能生成对照。
+- `node verify/controls.mjs` 在**全新默认 Windows clone** 中可直接一次跑通：先 `npm ci --dir verify` 与 `npm ci --dir reference/kilntag`（`controls.mjs` 把参照依赖 junction 进对照副本），再运行；结果与 `evidence/controls-summary.json` 一致（见 `evidence/controls/controls.log`）。
+- `evidence/checksums.sha256` 由 `node verify/make-checksums.mjs <repoRoot>` 在 `git add -A` 之后生成：只列 git 索引中真实存在的文件（排除清单自身），按 LF 归一的 blob 内容计算 SHA-256。校验用 `node verify/check-checksums.mjs`（文本先归一 CRLF→LF、二进制原样哈希）；默认 clone 与 LF clone 都应输出 `missing=0 mismatch=0` 并退出 0。
+- `evidence/` 下 `.log` 文件被 `.gitignore` 的 `!evidence/**/*.log` 放行入库；本机 `runs/`、`verify/out/` 不入库。

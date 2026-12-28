@@ -9,7 +9,7 @@
 | `TASK.md` | 被测试者的完整公开题面：三轮增量反馈、数据/HTTP 契约、`data-testid` 界面契约、离线队列要求、5 条验收标准与运行方式 |
 | `workspace/kilntag/` | 初始工程：可 `npm ci` / `npm run build` / `npm start` 的桌面基线（3 窑次、18 槽位、42 坯件、5 釉色、3 件已入窑、2 条初始观察）；故意保留桌面固定宽度、纯拖拽、最后写入者覆盖、观察重复/不可离线等待改缺陷；`npm test` 2 项旧基线通过 |
 | `reference/kilntag/` | 参考解：完整可运行的响应式 React 19 + Node 22 工程，实现点选装窑与确认、revision 冲突保护、Idempotency-Key 幂等、按设备序号的观察流与 IndexedDB 离线队列；`npm test` 5 项通过 |
-| `verify/` | 独立黑盒 verifier（`run.mjs`，18 项检查）、反规避/正对照生成器（`controls.mjs`）、稳定性检查（`stability.mjs`）、题包完整性检查（`package-check.mjs`）、rubric 与复核记录 |
+| `verify/` | 独立黑盒 verifier（`run.mjs`，18 项检查）、反规避/正对照生成器（`controls.mjs`）、稳定性检查（`stability.mjs`）、题包完整性检查（`package-check.mjs`）、校验和生成/校验（`make-checksums.mjs` / `check-checksums.mjs`）、rubric 与复核记录 |
 | `evidence/` | 本单真实运行的日志、报告、对照汇总、稳定性结果、许可证清单与文件校验值；说明见 `evidence/README.md` |
 | `PROVENANCE.md` `LICENSE.md` `THIRD_PARTY.md` `THIRD_PARTY/` | 逐路径来源、授权（MIT + CC BY 4.0，明确允许 AI 训练/评测/改写）、117 个 npm 依赖的许可证清单与 65 份许可证原文 |
 
@@ -33,7 +33,9 @@ cd ../../reference/kilntag
 npm ci && npm run build && npm test && npm start
 ```
 
-首次启动若目标 `DATA_FILE` 不存在，会从 `data/seed.json` 复制一份合成状态；`data/runtime.json` 已在 `.gitignore` 中排除。初始工程的 `npm test` 是 2 项旧基线（其中一项把旧缺陷写成断言，改造时替换）；参考解的 `npm test` 是 5 项公开契约冒烟，完整验收以 `verify/run.mjs` 为准。
+首次启动若目标 `DATA_FILE` 不存在，会从 `data/seed.json` 复制一份合成状态；`data/runtime.json` 已在 `.gitignore` 中排除。
+
+仓库根 `.gitattributes` 为 `* text=auto eol=lf`：文本入库与检出统一为 LF，默认 Windows clone（`core.autocrlf=true`）与 `core.autocrlf=false` clone 内容一致；`verify/controls.mjs` 的锚点读取时也先把 `\r\n` 归一为 `\n`，因此默认 Windows clone 可直接一键运行对照矩阵。`evidence/checksums.sha256` 只列 git 跟踪的入库文件（153 个，按 LF 归一后的 blob 计算），校验命令 `node verify/check-checksums.mjs` 在两种全新 clone 中都应输出 `missing=0 mismatch=0` 并退出 0。初始工程的 `npm test` 是 2 项旧基线（其中一项把旧缺陷写成断言，改造时替换）；参考解的 `npm test` 是 5 项公开契约冒烟，完整验收以 `verify/run.mjs` 为准。
 
 ## 独立黑盒验收
 

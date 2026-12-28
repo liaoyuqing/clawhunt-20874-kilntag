@@ -1,0 +1,5 @@
+# Normalize all text files to LF in the repository and on checkout, so that
+# evidence/checksums.sha256 is valid on every platform and in every clone.
+* text=auto eol=lf
+*.log text eol=lf
+*.sha256 text eol=lf

@@ -1,0 +1,345 @@
+build: npm run build
+RUN  API-01 GET /api/state exposes 3 firings, 18 slots, 42 pieces, 5 glazes with revision fields
+PASS API-01
+RUN  API-02 health endpoint and built static app are served by the same origin
+PASS API-02
+RUN  API-03 placement happy path writes the slot and bumps its revision
+PASS API-03
+RUN  API-04 validation: missing key, unknown piece/slot and bad revision are rejected without writes
+PASS API-04
+RUN  API-05 occupied slot: stale revision and current revision both return 409 with latest occupant
+PASS API-05
+RUN  API-06 a piece already booked in one firing cannot be booked into another firing
+PASS API-06
+RUN  API-07 same Idempotency-Key retried three times concurrently writes once; reused key with another body returns 422
+PASS API-07
+RUN  API-08 concurrency: 10 rounds of two devices racing for the same slot produce exactly one 200 and one 409 revealing the winner
+PASS API-08
+RUN  API-09 observations: ordered per device, gap rejected, replay deduped, payload conflict rejected
+PASS API-09
+RUN  API-10 state endpoint responds consistently under repeated polling (p95 under 2000 ms)
+PASS API-10
+RUN  UI-01 no horizontal overflow at 360x800, 768x1024 and 1440x900
+FAIL UI-01 :: 360x800: horizontal overflow (document 1120px, body 1120px, viewport 360px)
+RUN  UI-02 mobile 360x800: piece, slot and confirm controls are at least 44x44 and not covered
+FAIL UI-02 :: locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('[data-testid="confirm-placement"]').first() to be visible
+    23 × locator resolved to hidden <button disabled type="button" class="primary" data-testid="confirm-placement">确认装入所选槽位</button>
+
+RUN  UI-03 mobile tap flow places a piece and persists it (no drag required)
+FAIL UI-03 :: locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('[data-testid="slot-F1-B2"]')
+    - locator resolved to <div tabindex="0" class="slot" role="button" aria-pressed="false" data-occupied="false" aria-label="槽位 B-2，空" data-testid="slot-F1-B2">…</div>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <span class="piece-name">青灰釉盖碗 12</span> from <section aria-label="坯件" class="panel pieces-panel">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <h3>上层棚板</h3> from <div class="shelf">…</div> subtree intercepts pointer events
+  - retrying click action
+    - waiting 20ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <span class="piece-name">青灰釉盖碗 12</span> from <section aria-label="坯件" class="panel pieces-panel">…</section> subtree intercepts pointer events
+  2 × retrying click action
+      - waiting 100ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <h1>窑签 KILNTAG</h1> from <header class="topbar">…</header> subtree intercepts pointer events
+  4 × retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <h3>上层棚板</h3> from <div class="shelf">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <span class="piece-name">青灰釉盖碗 12</span> from <section aria-label="坯件" class="panel pieces-panel">…</section> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <h1>窑签 KILNTAG</h1> from <header class="topbar">…</header> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <h1>窑签 KILNTAG</h1> from <header class="topbar">…</header> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <h3>上层棚板</h3> from <div class="shelf">…</div> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <span class="piece-name">青灰釉盖碗 12</span> from <section aria-label="坯件" class="panel pieces-panel">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+
+RUN  UI-04 tablet 768x1024 touch flow places another piece in another firing
+FAIL UI-04 :: locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('[data-testid="confirm-placement"]')
+    - locator resolved to <button type="button" class="primary" data-testid="confirm-placement">确认装入所选槽位</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    19 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying click action
+       - waiting 500ms
+
+RUN  UI-05 desktop 1440x900 regression: 42 pieces, glaze filter and drag-and-drop placement still work
+PASS UI-05
+RUN  UI-06 offline: 3 observations queue with pending=3, survive with order once each and pending returns to 0 after reconnect
+FAIL UI-06 :: locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('[data-testid="obs-submit"]')
+    - locator resolved to <button type="submit" class="primary" data-testid="obs-submit">记录观察</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div tabindex="0" role="button" class="piece" draggable="true" aria-pressed="false" aria-disabled="false" data-testid="piece-P15">…</div> from <section aria-label="坯件" class="panel pieces-panel">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div tabindex="0" role="button" data-occupied="true" aria-pressed="false" data-testid="slot-F1-A1" class="slot is-occupied" aria-label="槽位 A-1，已放 月白釉茶杯 01">…</div> from <div class="panel">…</div> subtree intercepts pointer events
+  - retrying click action
+    - waiting 20ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <span class="piece-name">乌金釉马克杯 14</span> from <section aria-label="坯件" class="panel pieces-panel">…</section> subtree intercepts pointer events
+  2 × retrying click action
+      - waiting 100ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="brand">…</div> from <header class="topbar">…</header> subtree intercepts pointer events
+  4 × retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div tabindex="0" role="button" data-occupied="true" aria-pressed="false" data-testid="slot-F1-A1" class="slot is-occupied" aria-label="槽位 A-1，已放 月白釉茶杯 01">…</div> from <div class="panel">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <span class="piece-name">乌金釉马克杯 14</span> from <section aria-label="坯件" class="panel pieces-panel">…</section> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="brand">…</div> from <header class="topbar">…</header> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="brand">…</div> from <header class="topbar">…</header> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div tabindex="0" role="button" data-occupied="true" aria-pressed="false" data-testid="slot-F1-A1" class="slot is-occupied" aria-label="槽位 A-1，已放 月白釉茶杯 01">…</div> from <div class="panel">…</div> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+
+RUN  UI-07 pending observation survives a page reload while writes are unreachable, then syncs once
+FAIL UI-07 :: locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('[data-testid="obs-submit"]')
+    - locator resolved to <button type="submit" class="primary" data-testid="obs-submit">记录观察</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div tabindex="0" role="button" class="piece" draggable="true" aria-pressed="false" aria-disabled="false" data-testid="piece-P15">…</div> from <section aria-label="坯件" class="panel pieces-panel">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div tabindex="0" role="button" data-occupied="true" aria-pressed="false" data-testid="slot-F1-A1" class="slot is-occupied" aria-label="槽位 A-1，已放 月白釉茶杯 01">…</div> from <div class="panel">…</div> subtree intercepts pointer events
+  - retrying click action
+    - waiting 20ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <span class="piece-name">乌金釉马克杯 14</span> from <section aria-label="坯件" class="panel pieces-panel">…</section> subtree intercepts pointer events
+  2 × retrying click action
+      - waiting 100ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="brand">…</div> from <header class="topbar">…</header> subtree intercepts pointer events
+  4 × retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div tabindex="0" role="button" data-occupied="true" aria-pressed="false" data-testid="slot-F1-A1" class="slot is-occupied" aria-label="槽位 A-1，已放 月白釉茶杯 01">…</div> from <div class="panel">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <span class="piece-name">乌金釉马克杯 14</span> from <section aria-label="坯件" class="panel pieces-panel">…</section> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="brand">…</div> from <header class="topbar">…</header> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="brand">…</div> from <header class="topbar">…</header> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div tabindex="0" role="button" data-occupied="true" aria-pressed="false" data-testid="slot-F1-A1" class="slot is-occupied" aria-label="槽位 A-1，已放 月白釉茶杯 01">…</div> from <div class="panel">…</div> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <span class="piece-name">乌金釉马克杯 14</span> from <section aria-label="坯件" class="panel pieces-panel">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+
+RUN  UI-08 mobile conflict banner appears with readable latest occupant and does not overwrite the slot
+FAIL UI-08 :: locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('[data-testid="slot-F1-A1"]')
+    - locator resolved to <div tabindex="0" role="button" data-occupied="true" aria-pressed="false" data-testid="slot-F1-A1" class="slot is-occupied" aria-label="槽位 A-1，已放 月白釉茶杯 01">…</div>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <h3>上层棚板</h3> intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <span class="piece-name">青灰釉盖碗 12</span> from <section aria-label="坯件" class="panel pieces-panel">…</section> subtree intercepts pointer events
+  2 × retrying click action
+      - waiting 100ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <h1>窑签 KILNTAG</h1> from <header class="topbar">…</header> subtree intercepts pointer events
+  4 × retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <h3>上层棚板</h3> intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <span class="piece-name">青灰釉盖碗 12</span> from <section aria-label="坯件" class="panel pieces-panel">…</section> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <h1>窑签 KILNTAG</h1> from <header class="topbar">…</header> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <h1>窑签 KILNTAG</h1> from <header class="topbar">…</header> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <h3>上层棚板</h3> intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <span class="piece-name">青灰釉盖碗 12</span> from <section aria-label="坯件" class="panel pieces-panel">…</section> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+
+
+SUMMARY total=18 passed=11 failed=7 fatal=null report=<WORK>\runs\controls3\neg-no-mobile-report\report.json
+
+--- stderr ---

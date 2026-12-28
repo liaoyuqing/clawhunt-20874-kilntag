@@ -2,6 +2,8 @@
 node_modules/
 dist/
 *.log
+# evidence logs are part of the delivered proof and ARE tracked
+!evidence/**/*.log
 runs/
 verify/out/
 data/runtime.json
@@ -15,3 +17,8 @@ coverage/
 /BLOCKER.md
 /session-id.txt
 /DELIVERY-*.md
+/problem.json
+/REQUIREMENT.md
+/clean/
+/clean-lf/
+/20874-r2/
